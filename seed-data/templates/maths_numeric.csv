@@ -1,0 +1,4 @@
+input,system,expected_output,expected_answers,rationale,category,notes
+"A shop sells pens at 3 dollars each. How much do 7 pens cost, in dollars?",,21,,"7 pens at 3 dollars each is 7 times 3, which is 21.",arithmetic,
+A train travels 180 km in 2 hours. What is its average speed in km per hour?,,90,,,rates,
+What is 15 percent of 240?,,36,"[""36"", ""36.0""]",,percentages,

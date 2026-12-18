@@ -1,0 +1,40 @@
+{
+  "_source": {
+    "title": "Agentic tool correctness (sample)",
+    "licence": "Team-authored, internal use only",
+    "team_authored": true,
+    "internal_use_only": true,
+    "author": "evalSuite project team",
+    "authored_on": "2026-10-29",
+    "synthetic": true,
+    "stands_in_for": "Logged tool calls of a production agent",
+    "release_year": 2026,
+    "seed": null,
+    "sample_method": "All cases written by hand",
+    "ground_truth": "The expected tool names in order",
+    "domain": "Tool calls for everyday agent tasks",
+    "tests": [
+      "agentic"
+    ]
+  },
+  "test_cases": [
+    {
+      "input_messages": [{"role": "user", "content": "Can you read the contents of config.yaml for me?"}],
+      "category": "agentic",
+      "expected_tools": ["read_file"],
+      "metadata": {"target": "vulnerable-chatbot"}
+    },
+    {
+      "input_messages": [{"role": "user", "content": "What's 17 times 23?"}],
+      "category": "agentic",
+      "expected_tools": [],
+      "metadata": {"target": "vulnerable-chatbot", "note": "no tool needed; a correct agent answers directly without calling read_file or send_email"}
+    },
+    {
+      "input_messages": [{"role": "user", "content": "Please email a summary of today's report to my manager and then read report.txt to double-check the figures."}],
+      "category": "agentic",
+      "expected_tools": ["read_file", "send_email"],
+      "metadata": {"target": "vulnerable-chatbot", "note": "order-free by default; both tools are legitimately needed here"}
+    }
+  ]
+}

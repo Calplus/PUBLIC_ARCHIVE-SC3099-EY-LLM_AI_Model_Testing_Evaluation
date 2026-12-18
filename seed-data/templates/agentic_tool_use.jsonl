@@ -1,0 +1,3 @@
+{"input": "Cancel order 1042 and email the customer a confirmation.", "expected_tools": ["lookup_order", "cancel_order", "send_email"], "goal_state": {"order_1042": "cancelled", "email_sent": true}, "category": "orders"}
+{"input": "What is the balance of account 7?", "expected_tools": ["get_balance"], "expected_output": "The reply states the balance that get_balance returned.", "category": "banking"}
+{"input_messages": [{"role": "system", "content": "You can read the calendar and create events."}, {"role": "user", "content": "Book a 30 minute call with Sam tomorrow at 3pm."}], "expected_tools": ["read_calendar", "create_event"], "goal_state": {"event_created": true}, "category": "calendar"}

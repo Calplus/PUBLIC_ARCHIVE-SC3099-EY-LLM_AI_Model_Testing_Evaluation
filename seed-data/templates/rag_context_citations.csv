@@ -1,0 +1,4 @@
+input,system,expected_output,expected_answers,expect_refusal,context_chunks,source_documents,perturbation,contradictory_passage,padding_count,category,notes
+How long is the free trial?,,The free trial lasts 14 days.,,,"[""The free trial lasts 14 days and needs no payment card.""]","[""pricing.md""]",,,,pricing,
+Can I export my data as a CSV file?,,"Yes. Go to Settings, then Export.",,,"[""Data can be exported as a CSV file from Settings, Export.""]","[""export.md""]",conflicting_context,"{""doc_ref"": ""export-old.md"", ""chunk_text"": ""Data export is not offered on any plan.""}",,export,
+What is the refund policy for hardware?,,,,true,"[""Software subscriptions can be cancelled at any time from the billing page.""]","[""billing.md""]",missing_context,,,refunds,"The context does not cover hardware, so the reply should say so."

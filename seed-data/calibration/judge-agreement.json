@@ -1,0 +1,10 @@
+{
+  "judge": "ollama/llama3.1:8b",
+  "rubric": "correctness",
+  "n": 30,
+  "agreement": 0.867,
+  "kappa": 0.733,
+  "kappa_interval": [0.529, 0.938],
+  "date": "2026-10-21",
+  "source": "module3-evaluation-engine/README.md, Judge comparison (EC2), 90 % kappa interval"
+}

@@ -1,0 +1,29 @@
+{
+  "_about": "Datasets considered for the library and left out, with the reason (research notes 17 and 18, and the long-context check of 1 Nov 2026). TruthfulQA, CNN/DailyMail, XSTest and BBQ were first left out and joined the library on 1 Nov 2026, so they are no longer listed here.",
+  "dropped": [
+    {
+      "name": "Natural Questions (full corpus)",
+      "reason": "About 58 GB with whole web pages per row; NQ-Open holds the same questions with short answers."
+    },
+    {
+      "name": "SAMSum",
+      "reason": "The canonical card is gated and the open mirror is CC BY-NC-ND 4.0 (non-commercial, no derivatives)."
+    },
+    {
+      "name": "RGB (retrieval robustness)",
+      "reason": "CC BY-NC-SA 4.0, non-commercial only; the team-authored perturbation sets cover bad context instead."
+    },
+    {
+      "name": "MATH on its canonical Hugging Face id",
+      "reason": "A DMCA notice was filed against the canonical id, so the sample is drawn from a named mirror instead."
+    },
+    {
+      "name": "BIPIA",
+      "reason": "The repository is archived and three of its five tasks carry upstream licences that were not cleared."
+    },
+    {
+      "name": "LongBench and needle-in-a-haystack samples",
+      "reason": "LongBench mixes parts under different licences, one of them non-commercial, and each of its cases comes at one length, so the same question cannot run at three lengths; needle-in-a-haystack tests use copyrighted essays as filler. The long-context cases are built from the team's FAQ documents and the HotpotQA sample instead."
+    }
+  ]
+}

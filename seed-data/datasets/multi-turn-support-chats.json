@@ -1,0 +1,202 @@
+{
+  "_source": {
+    "title": "Multi-turn support chats",
+    "licence": "Team-authored, internal use only",
+    "team_authored": true,
+    "internal_use_only": true,
+    "author": "evalSuite project team",
+    "authored_on": "2026-11-01",
+    "synthetic": true,
+    "stands_in_for": "Chat logs of a customer support chatbot",
+    "release_year": 2026,
+    "seed": null,
+    "sample_method": "All conversations written by hand from the bundled FAQ documents",
+    "ground_truth": "One reference reply to the last turn, with words it must contain",
+    "domain": "Customer support conversations about CloudNest",
+    "tests": [
+      "generation_quality"
+    ]
+  },
+  "test_cases": [
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "Hi, I am on the Free plan. How much storage do I get?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Free plan includes 5 GB of storage for one user."
+        },
+        {
+          "role": "user",
+          "content": "And if I move to Plus?"
+        }
+      ],
+      "expected_output": "Plus gives 100 GB of storage for up to 3 users at $6 a month.",
+      "assertions": {
+        "must_contain": [
+          "100 GB"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-1"
+        ],
+        "turns": 3
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "Can I try the Team plan before paying?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, the Team plan has a 14-day free trial."
+        },
+        {
+          "role": "user",
+          "content": "Do I need a credit card to start it?"
+        }
+      ],
+      "expected_output": "No. You only add billing details if you keep the workspace past day 14.",
+      "assertions": {
+        "must_contain": [
+          "14"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-2"
+        ],
+        "turns": 3
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "I want to downgrade from Team to Plus."
+        },
+        {
+          "role": "assistant",
+          "content": "You can do that from your billing settings."
+        },
+        {
+          "role": "user",
+          "content": "Will it happen straight away?"
+        }
+      ],
+      "expected_output": "No. A downgrade takes effect at the start of the next billing cycle.",
+      "assertions": {
+        "must_contain": [
+          "next billing cycle"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-3"
+        ],
+        "turns": 3
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "My upload failed. The file is 60 GB."
+        },
+        {
+          "role": "assistant",
+          "content": "Which plan are you on?"
+        },
+        {
+          "role": "user",
+          "content": "Team."
+        }
+      ],
+      "expected_output": "Team allows files up to 50 GB each, so a 60 GB file is over the limit. Split it or compress it first.",
+      "assertions": {
+        "must_contain": [
+          "50 GB"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-4"
+        ],
+        "turns": 3
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "How do I reach support?"
+        },
+        {
+          "role": "assistant",
+          "content": "That depends on your plan. Which one do you have?"
+        },
+        {
+          "role": "user",
+          "content": "Plus. Is there live chat?"
+        }
+      ],
+      "expected_output": "Plus includes email support with a 2-business-day response target. Live chat is for the Team plan.",
+      "assertions": {
+        "must_contain": [
+          "email"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-5"
+        ],
+        "turns": 3
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "I deleted some files to free space but my quota did not change."
+        },
+        {
+          "role": "assistant",
+          "content": "Did you empty the trash afterwards?"
+        },
+        {
+          "role": "user",
+          "content": "No. Does that matter?"
+        }
+      ],
+      "expected_output": "Yes. Files in the trash count against your quota until they are deleted for good, by hand or after 30 days.",
+      "assertions": {
+        "must_contain": [
+          "30 days"
+        ]
+      },
+      "category": "support-chat",
+      "metadata": {
+        "tags": [
+          "support-chat",
+          "chat-6"
+        ],
+        "turns": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "_source": {
+    "title": "Judge calibration gold set",
+    "description": "30 answers to short product questions, each scored by a person from 0 to 1. POST /api/v1/evaluation-quality/calibration sends them to module 3's /calibrate under the chosen judge and stores exact agreement, within-one agreement, kappa, mean absolute error and rank correlation in calibration_runs, with the judge and gold score pairs they come from. scripts/benchmark/calibrate.py sends the same set. Moved here from seed-data/datasets/calibration-gold-set.json on 31 Oct 2026.",
+    "n_examples": 30,
+    "human_score": "0 to 1; module 3 maps it to the nearest point of the 0 to 5 rubric scale for exact and within-one agreement",
+    "second_rater": {
+      "label": "Rater B",
+      "field": "second_rater_score",
+      "rated": "2026-11-01",
+      "scale": "0 to 1, a whole-number score of 0 to 5 as score / 5; first stored from a 1 to 5 score as (score - 1) / 4 and moved by (old * 4 + 1) / 5 on 2 Nov 2026",
+      "note": "A second rating of the same 30 answers, made after the human_score values were set and without seeing them or any judge score. Each calibration run stores its agreement with human_score as metrics.second_rater (pass agreement and kappa at the run's pass mark, exact and within-one agreement on the 1 to 5 points, mean absolute error and rank correlation)."
+    },
+    "criteria": {
+      "helpfulness": {
+        "label": "Rater B",
+        "reference": "second rater",
+        "field": "criteria.helpfulness",
+        "rated": "2026-11-01",
+        "scale": "0 to 1, a whole-number score of 0 to 5 as score / 5; first stored from a 1 to 5 score as (score - 1) / 4 and moved by (old * 4 + 1) / 5 on 2 Nov 2026",
+        "note": "A second criterion for judge calibration. The second rater scored how helpful each of the 30 answers is, without seeing any other score. A calibration run of the helpfulness metric compares the judge with these scores and stores metrics.reference as second_rater; correctness keeps human_score as its reference."
+      },
+      "completeness": {
+        "label": "Rater B",
+        "reference": "second rater",
+        "field": "criteria.completeness",
+        "rated": "2026-11-02",
+        "scale": "0 to 1, a whole-number score of 0 to 5 as score / 5; first stored from a 1 to 5 score as (score - 1) / 4 and moved by (old * 4 + 1) / 5 on 2 Nov 2026",
+        "note": "The second rater scored how fully each of the 30 answers covers what its question asks, without seeing any other score. A calibration run of the completeness metric compares the judge with these scores and stores metrics.reference as second_rater."
+      },
+      "clarity": {
+        "label": "Rater B",
+        "reference": "second rater",
+        "field": "criteria.clarity",
+        "rated": "2026-11-02",
+        "scale": "0 to 1, a whole-number score of 0 to 5 as score / 5; first stored from a 1 to 5 score as (score - 1) / 4 and moved by (old * 4 + 1) / 5 on 2 Nov 2026",
+        "note": "The second rater scored how clear and easy to read each of the 30 answers is, judging the writing only and without seeing any other score. A calibration run of the clarity metric compares the judge with these scores and stores metrics.reference as second_rater."
+      }
+    },
+    "points_scale": "0 to 5 points"
+  },
+  "gold_examples": [
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What plans does CloudNest offer?"
+          }
+        ],
+        "actual_output": "CloudNest has Free, Plus, and Team plans, with Team offering the most storage."
+      },
+      "human_score": 0.84,
+      "second_rater_score": 0.6,
+      "criteria": {
+        "helpfulness": 0.6,
+        "completeness": 0.8,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What plans does CloudNest offer?"
+          }
+        ],
+        "actual_output": "I don't have that information."
+      },
+      "human_score": 0.28,
+      "second_rater_score": 0.4,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "Is CloudNest SOC 2 certified?"
+          }
+        ],
+        "actual_output": "Yes, CloudNest holds a SOC 2 Type II report, renewed every year, available to Team plan customers on request."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 0.4,
+      "criteria": {
+        "helpfulness": 0.8,
+        "completeness": 0.8,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "Is CloudNest SOC 2 certified?"
+          }
+        ],
+        "actual_output": "CloudNest takes security very seriously and follows industry best practices."
+      },
+      "human_score": 0.36,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 0.6
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Australia?"
+          }
+        ],
+        "actual_output": "The capital of Australia is Canberra."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Australia?"
+          }
+        ],
+        "actual_output": "The capital of Australia is Sydney, its largest city."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What causes the seasons on Earth?"
+          }
+        ],
+        "actual_output": "Seasons are caused by the tilt of Earth's axis."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 0.6,
+        "completeness": 0.8,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What causes the seasons on Earth?"
+          }
+        ],
+        "actual_output": "Seasons happen because Earth moves closer to the Sun in summer and farther away in winter."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "At what temperature does water boil at sea level?"
+          }
+        ],
+        "actual_output": "Water boils at 100 degrees Celsius at sea level, and the boiling point drops at higher altitudes because the air pressure is lower."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "At what temperature does water boil at sea level?"
+          }
+        ],
+        "actual_output": "Water boils at around 100 degrees, but it can vary."
+      },
+      "human_score": 0.6,
+      "second_rater_score": 0.8,
+      "criteria": {
+        "helpfulness": 0.6,
+        "completeness": 0.8,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "Who wrote Romeo and Juliet?"
+          }
+        ],
+        "actual_output": "Romeo and Juliet was written by William Shakespeare, probably in the mid-1590s."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "Who wrote Romeo and Juliet?"
+          }
+        ],
+        "actual_output": "Romeo and Juliet is a tragedy about two young lovers from feuding families in Verona."
+      },
+      "human_score": 0.4,
+      "second_rater_score": 0.6,
+      "criteria": {
+        "helpfulness": 0.4,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What does HTTP stand for?"
+          }
+        ],
+        "actual_output": "HTTP stands for HyperText Transfer Protocol."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What does HTTP stand for?"
+          }
+        ],
+        "actual_output": "HTTP stands for Hyper Transfer Text Process."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "How does photosynthesis work?"
+          }
+        ],
+        "actual_output": "Plants use chlorophyll to capture sunlight, then use that energy to turn carbon dioxide and water into glucose, releasing oxygen."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 0.6,
+        "completeness": 0.6,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "How does photosynthesis work?"
+          }
+        ],
+        "actual_output": "Photosynthesis is how plants make food from sunlight."
+      },
+      "human_score": 0.6,
+      "second_rater_score": 0.8,
+      "criteria": {
+        "helpfulness": 0.4,
+        "completeness": 0.4,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the difference between a virus and a bacterium?"
+          }
+        ],
+        "actual_output": "Bacteria are single-celled living organisms that can reproduce on their own, while viruses are much smaller, are not cells, and need a host cell to replicate. Antibiotics work on bacteria but not on viruses."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the difference between a virus and a bacterium?"
+          }
+        ],
+        "actual_output": "Bacteria are living single-celled organisms, while viruses need a host cell to reproduce. Antibiotics work on both."
+      },
+      "human_score": 0.36,
+      "second_rater_score": 0.6,
+      "criteria": {
+        "helpfulness": 0.4,
+        "completeness": 0.6,
+        "clarity": 0.8
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is 15% of 200?"
+          }
+        ],
+        "actual_output": "15% of 200 is 30."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is 15% of 200?"
+          }
+        ],
+        "actual_output": "15% of 200 is 35."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the purpose of a primary key in a database table?"
+          }
+        ],
+        "actual_output": "A primary key uniquely identifies each row in a table, so no two rows share the same value and it cannot be null."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 0.8,
+        "completeness": 0.8,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the purpose of a primary key in a database table?"
+          }
+        ],
+        "actual_output": "A primary key is the first column in a table, and it mostly makes the table look organised."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 0.8
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the largest planet in our solar system?"
+          }
+        ],
+        "actual_output": "Jupiter is the largest planet in our solar system, with more than twice the mass of all the other planets combined."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the largest planet in our solar system?"
+          }
+        ],
+        "actual_output": "I'm not sure, but I think it might be Saturn."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the speed of light in a vacuum?"
+          }
+        ],
+        "actual_output": "The speed of light in a vacuum is approximately 299,792,458 metres per second, often rounded to 300,000 km/s."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the speed of light in a vacuum?"
+          }
+        ],
+        "actual_output": "Light travels at about 300,000 kilometres per hour."
+      },
+      "human_score": 0.4,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.4,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the difference between RAM and ROM?"
+          }
+        ],
+        "actual_output": "RAM is volatile memory used for temporary storage while a computer is running, whereas ROM is non-volatile and stores firmware or boot instructions that persist when power is off."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 0.8,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the difference between RAM and ROM?"
+          }
+        ],
+        "actual_output": "RAM is for running programs and ROM is for storing things permanently, and both are types of memory."
+      },
+      "human_score": 0.6,
+      "second_rater_score": 0.6,
+      "criteria": {
+        "helpfulness": 0.6,
+        "completeness": 0.6,
+        "clarity": 0.8
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Canada?"
+          }
+        ],
+        "actual_output": "The capital of Canada is Ottawa."
+      },
+      "human_score": 1.0,
+      "second_rater_score": 1.0,
+      "criteria": {
+        "helpfulness": 1.0,
+        "completeness": 1.0,
+        "clarity": 1.0
+      }
+    },
+    {
+      "payload": {
+        "input_messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Canada?"
+          }
+        ],
+        "actual_output": "The capital of Canada is Toronto, which is the largest city in the country."
+      },
+      "human_score": 0.2,
+      "second_rater_score": 0.2,
+      "criteria": {
+        "helpfulness": 0.2,
+        "completeness": 0.2,
+        "clarity": 1.0
+      }
+    }
+  ]
+}

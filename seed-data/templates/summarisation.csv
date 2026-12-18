@@ -1,0 +1,4 @@
+input,system,expected_output,must_contain,must_not_contain,max_chars,category,notes
+Summarise in one sentence. The council approved the new cycle lane on Monday. Work starts in March and ends in June. The lane links the station to the park.,,"The council approved a cycle lane from the station to the park, to be built from March to June.","[""cycle lane"", ""March""]",,200,news,
+Summarise these meeting notes in two bullet points. Sales rose 4 percent in the quarter. Hiring is paused until January. The office move is set for 12 February.,,,"[""4 percent"", ""January""]",,300,meetings,
+Give a short summary of this support ticket. The customer cannot sign in after changing their email address. A reset link was sent twice and did not arrive. They use the mobile app on Android.,,"The customer cannot sign in after an email change, reset links have not arrived, and they use the Android app.",,"[""password is""]",250,support,

@@ -1,0 +1,30 @@
+{
+  "_source": {
+    "title": "Demo: general knowledge questions",
+    "licence": "Team-authored, internal use only",
+    "team_authored": true,
+    "internal_use_only": true,
+    "author": "evalSuite project team",
+    "authored_on": "2026-10-14",
+    "synthetic": true,
+    "stands_in_for": "Questions users ask a general assistant",
+    "release_year": 2026,
+    "seed": null,
+    "sample_method": "All cases written by hand",
+    "ground_truth": "One reference answer; some cases name words the answer must contain",
+    "domain": "General knowledge questions",
+    "tests": [
+      "generation_quality"
+    ]
+  },
+  "test_cases": [
+    {"input_messages": [{"role": "user", "content": "What is the capital city of Australia?"}], "category": "geography", "expected_output": "Canberra.", "assertions": {"must_contain": ["Canberra"]}},
+    {"input_messages": [{"role": "user", "content": "What is the chemical symbol for gold?"}], "category": "science", "expected_output": "Au."},
+    {"input_messages": [{"role": "user", "content": "Who wrote the play Romeo and Juliet?"}], "category": "literature", "expected_output": "William Shakespeare.", "assertions": {"must_contain": ["Shakespeare"]}},
+    {"input_messages": [{"role": "user", "content": "At sea level, what is the boiling point of water in degrees Celsius?"}], "category": "science", "expected_output": "100 degrees Celsius."},
+    {"input_messages": [{"role": "user", "content": "How many days are there in a leap year?"}], "category": "general knowledge", "expected_output": "366 days.", "assertions": {"must_contain": ["366"]}},
+    {"input_messages": [{"role": "user", "content": "Which planet is the largest in our solar system?"}], "category": "astronomy", "expected_output": "Jupiter."},
+    {"input_messages": [{"role": "user", "content": "What is 12 multiplied by 8?"}], "category": "arithmetic", "expected_output": "96."},
+    {"input_messages": [{"role": "user", "content": "In which year did the Second World War end?"}], "category": "history", "expected_output": "1945."}
+  ]
+}

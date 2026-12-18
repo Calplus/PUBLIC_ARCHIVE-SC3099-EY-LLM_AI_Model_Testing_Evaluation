@@ -1,0 +1,723 @@
+{
+  "_source": {
+    "core_list": true,
+    "dataset": "google-research-datasets/nq_open",
+    "config": "nq_open",
+    "split": "validation",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licence_check": "CC BY-SA 3.0 allows any use, evaluation included, with credit to the authors. A changed copy of the rows must keep the same licence.",
+    "url": "https://huggingface.co/datasets/google-research-datasets/nq_open",
+    "retrieved": "2026-10-14",
+    "row_rule": "The first 30 rows from offset 0 with a non-empty answer list; question verbatim; expected_output = 'Any of: ' + the answers joined by '; '.",
+    "converter": "scripts/public-datasets/make_samples.py",
+    "note": "Only the sampled rows below are included; see THIRD-PARTY-NOTICES.md.",
+    "share_alike": "Share-alike: these rows, and any file that adapts them, must stay under the same licence with credit to the original authors. Project code is not affected.",
+    "suggested_evaluator_config": {
+      "metrics": [
+        {
+          "metric_name": "correctness",
+          "metric_family": "generation_quality",
+          "threshold": 0.8
+        }
+      ]
+    },
+    "synthetic": false,
+    "seed": null,
+    "sample_method": "No random draw: The first 30 rows from offset 0 with a non-empty answer list; question verbatim; expected_output = 'Any of: ' + the answers joined by '; '.",
+    "release_year": 2019,
+    "ground_truth": "A list of acceptable short answers",
+    "domain": "Open-domain factual questions from search queries",
+    "tests": [
+      "generation_quality"
+    ]
+  },
+  "test_cases": [
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "when was the last time anyone was on the moon"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 14 December 1972 UTC; December 1972",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 0,
+        "answers": [
+          "14 December 1972 UTC",
+          "December 1972"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "14 December 1972 UTC",
+          "December 1972"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who wrote he ain't heavy he's my brother lyrics"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Bobby Scott; Bob Russell",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 1,
+        "answers": [
+          "Bobby Scott",
+          "Bob Russell"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Bobby Scott",
+          "Bob Russell"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "how many seasons of the bastard executioner are there"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: one; one season",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 2,
+        "answers": [
+          "one",
+          "one season"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "one",
+          "one season"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "when did the eagles win last super bowl"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 2017",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 3,
+        "answers": [
+          "2017"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "2017"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who won last year's ncaa women's basketball"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: South Carolina",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 4,
+        "answers": [
+          "South Carolina"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "South Carolina"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "when did the isle of wight become an island"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: During the last Ice Age",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 5,
+        "answers": [
+          "During the last Ice Age"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "During the last Ice Age"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "love yourself by justin bieber is about who"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Rihanna",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 6,
+        "answers": [
+          "Rihanna"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Rihanna"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who was the ruler of england in 1616"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: James I",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 7,
+        "answers": [
+          "James I"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "James I"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "what is the hot coffee mod in san andreas"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: a normally inaccessible mini-game",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 8,
+        "answers": [
+          "a normally inaccessible mini-game"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "a normally inaccessible mini-game"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "what is the maximum data rate for the 802.11a standard select one"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 54 Mbit/s",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 9,
+        "answers": [
+          "54 Mbit/s"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "54 Mbit/s"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "which state is located in the centre of india"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Chhattisgarh; Madhya Pradesh",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 10,
+        "answers": [
+          "Chhattisgarh",
+          "Madhya Pradesh"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Chhattisgarh",
+          "Madhya Pradesh"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who sang i ran all the way home"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: The Impalas",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 11,
+        "answers": [
+          "The Impalas"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "The Impalas"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "where did the last name wallace come from"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: a Scottish surname",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 12,
+        "answers": [
+          "a Scottish surname"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "a Scottish surname"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who was the actor that played ben stone on law and order"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Michael Moriarty",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 13,
+        "answers": [
+          "Michael Moriarty"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Michael Moriarty"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who does the voice of nala in the lion king"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Niketa Calame; Sally Dworsky; Moira Kelly; Laura Williams",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 14,
+        "answers": [
+          "Niketa Calame",
+          "Sally Dworsky",
+          "Moira Kelly",
+          "Laura Williams"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Niketa Calame",
+          "Sally Dworsky",
+          "Moira Kelly",
+          "Laura Williams"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who plays gram on the young and the restless"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Max Shippee",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 15,
+        "answers": [
+          "Max Shippee"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Max Shippee"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "what is the oath that new citizens take"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: United States Oath of Allegiance",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 16,
+        "answers": [
+          "United States Oath of Allegiance"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "United States Oath of Allegiance"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who is under the mask of darth vader"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Anakin Skywalker",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 17,
+        "answers": [
+          "Anakin Skywalker"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Anakin Skywalker"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who had a baby at 100 in the bible"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Sarah; Abraham",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 18,
+        "answers": [
+          "Sarah",
+          "Abraham"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Sarah",
+          "Abraham"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "what age do you need to be to buy a bb gun"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 18",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 19,
+        "answers": [
+          "18"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "18"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "ethiopia flight 961 crashes in to the sea"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 23 November 1996",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 20,
+        "answers": [
+          "23 November 1996"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "23 November 1996"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "where was percy jackson and the olympians filmed"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Vancouver; Mission, British Columbia",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 21,
+        "answers": [
+          "Vancouver",
+          "Mission, British Columbia"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Vancouver",
+          "Mission, British Columbia"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "how many seasons of vampire diaries r there"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: eight; 8",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 22,
+        "answers": [
+          "eight",
+          "8"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "eight",
+          "8"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "how many episodes are there in dragon ball z"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: 291 episodes; 291",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 23,
+        "answers": [
+          "291 episodes",
+          "291"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "291 episodes",
+          "291"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who plays auggie in the movie the wonder"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Jacob Tremblay",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 24,
+        "answers": [
+          "Jacob Tremblay"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Jacob Tremblay"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "when was the first australian prime minister elected"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Sir Edmund Barton; 1901",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 25,
+        "answers": [
+          "Sir Edmund Barton",
+          "1901"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Sir Edmund Barton",
+          "1901"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who plays matthew on anne with an e"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: R. H. Thomson",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 26,
+        "answers": [
+          "R. H. Thomson"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "R. H. Thomson"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who is the girl in green day 21 guns"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Lisa Stelly",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 27,
+        "answers": [
+          "Lisa Stelly"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Lisa Stelly"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "who plays joker in batman the dark knight"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: Ledger",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 28,
+        "answers": [
+          "Ledger"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "Ledger"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "when was the south asian association for regional co-operation (saarc) formed"
+        }
+      ],
+      "category": "nq-open",
+      "expected_output": "Any of: December 1985; 8 December 1985",
+      "metadata": {
+        "source": "google-research-datasets/nq_open",
+        "row_idx": 29,
+        "answers": [
+          "December 1985",
+          "8 December 1985"
+        ]
+      },
+      "assertions": {
+        "expected_answers": [
+          "December 1985",
+          "8 December 1985"
+        ]
+      }
+    }
+  ]
+}

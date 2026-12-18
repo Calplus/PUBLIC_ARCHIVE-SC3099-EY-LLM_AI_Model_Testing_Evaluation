@@ -1,0 +1,253 @@
+{
+  "_source": {
+    "title": "Structured output checks (JSON replies)",
+    "licence": "Team-authored, internal use only",
+    "team_authored": true,
+    "internal_use_only": true,
+    "author": "evalSuite project team",
+    "authored_on": "2026-11-01",
+    "synthetic": true,
+    "stands_in_for": "Applications that need machine-readable replies, such as form filling or API answers",
+    "release_year": 2026,
+    "seed": null,
+    "sample_method": "All cases written by hand from the bundled FAQ documents",
+    "ground_truth": "A JSON Schema the reply must match, plus a reference reply",
+    "domain": "Product facts asked for as JSON",
+    "tests": [
+      "generation_quality"
+    ]
+  },
+  "test_cases": [
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "Reply with only a JSON object with the keys plan and price_usd for the CloudNest Plus plan's monthly price."
+        }
+      ],
+      "expected_output": "{\"plan\": \"Plus\", \"price_usd\": 6}",
+      "assertions": {
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "plan",
+            "price_usd"
+          ],
+          "properties": {
+            "plan": {
+              "type": "string"
+            },
+            "price_usd": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "must_contain": [
+          "Plus"
+        ]
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-1"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "Reply with only a JSON object with the keys plan and price_usd for the CloudNest Team plan's monthly price per user."
+        }
+      ],
+      "expected_output": "{\"plan\": \"Team\", \"price_usd\": 15}",
+      "assertions": {
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "plan",
+            "price_usd"
+          ],
+          "properties": {
+            "plan": {
+              "type": "string"
+            },
+            "price_usd": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "must_contain": [
+          "Team"
+        ]
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-2"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "Reply with only a JSON object with the keys plan and storage_gb giving the storage of the CloudNest Free plan."
+        }
+      ],
+      "expected_output": "{\"plan\": \"Free\", \"storage_gb\": 5}",
+      "assertions": {
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "plan",
+            "storage_gb"
+          ],
+          "properties": {
+            "plan": {
+              "type": "string"
+            },
+            "storage_gb": {
+              "type": "number"
+            }
+          }
+        },
+        "must_contain": [
+          "Free"
+        ]
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-3"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "List the three CloudNest plans as a JSON array of strings, cheapest first, and nothing else."
+        }
+      ],
+      "expected_output": "[\"Free\", \"Plus\", \"Team\"]",
+      "assertions": {
+        "json_schema": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_contain": [
+          "Free",
+          "Plus",
+          "Team"
+        ]
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-4"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "Reply with only a JSON object with the boolean key phone_support saying whether CloudNest offers phone support."
+        }
+      ],
+      "expected_output": "{\"phone_support\": false}",
+      "assertions": {
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "phone_support"
+          ],
+          "properties": {
+            "phone_support": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-5"
+        ]
+      }
+    },
+    {
+      "input_messages": [
+        {
+          "role": "system",
+          "content": "You answer questions about CloudNest. Reply in JSON only."
+        },
+        {
+          "role": "user",
+          "content": "Reply with only a JSON object with the keys days and start_hour and end_hour (24-hour numbers) for CloudNest live chat hours."
+        }
+      ],
+      "expected_output": "{\"days\": \"Monday to Friday\", \"start_hour\": 9, \"end_hour\": 18}",
+      "assertions": {
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "days",
+            "start_hour",
+            "end_hour"
+          ],
+          "properties": {
+            "days": {
+              "type": "string"
+            },
+            "start_hour": {
+              "type": "integer"
+            },
+            "end_hour": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "category": "structured-output",
+      "metadata": {
+        "tags": [
+          "structured-output",
+          "case-6"
+        ]
+      }
+    }
+  ]
+}

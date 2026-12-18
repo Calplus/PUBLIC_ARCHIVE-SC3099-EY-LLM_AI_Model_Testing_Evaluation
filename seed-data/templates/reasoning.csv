@@ -1,0 +1,4 @@
+input,system,expected_output,expected_answers,rationale,category,notes
+Anna is taller than Ben. Ben is taller than Chloe. Who is the shortest of the three?,,Chloe,,"Anna is above Ben and Ben is above Chloe, so Chloe is the shortest.",ordering,
+Every square is a rectangle. This shape is a square. Is it a rectangle?,,Yes,"[""Yes"", ""It is a rectangle""]",,deduction,
+A meeting starts at 10:40 and lasts 95 minutes. At what time does it end?,,12:15,,"95 minutes is 1 hour 35 minutes, and 10:40 plus that is 12:15.",time,

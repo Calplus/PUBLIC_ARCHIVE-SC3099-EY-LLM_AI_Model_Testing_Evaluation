@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <script id="preferences-first-paint">
+      (function () {
+        var root = document.documentElement, defaults = {}, stored = {}, scale = 1;
+        try {
+          var cache = JSON.parse(localStorage.getItem("m1.prefs"));
+          if (cache && cache.v === 1) {
+            defaults = cache.defaults && cache.defaults.appearance || {};
+            stored = cache.stored && cache.stored.appearance || {};
+            // src/lib/preferences.ts writes the resolved text size here: 0.5 to 3, rounded to a whole percent (older values were eighths).
+            if (typeof cache.scale === "number" && cache.scale >= .5 && cache.scale <= 3) scale = Math.round(cache.scale * 100) / 100;
+          }
+        } catch (_) {}
+        function choice(key, allowed, fallback) {
+          return allowed.indexOf(stored[key]) >= 0 ? stored[key] : allowed.indexOf(defaults[key]) >= 0 ? defaults[key] : fallback;
+        }
+        root.dataset.fontScale = String(scale);
+        root.style.setProperty("--font-scale", String(scale));
+        var theme = choice("theme", ["system", "light", "dark"], "system");
+        if (theme !== "system") root.dataset.theme = theme;
+        root.dataset.density = choice("density", ["comfortable", "compact"], "compact");
+        var motion = choice("reduced_motion", ["system", "on", "off"], "system");
+        if (motion !== "system") root.dataset.motion = motion === "on" ? "reduce" : "full";
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e171a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>evalSuite, LLM evaluation workspace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

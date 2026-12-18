@@ -1,0 +1,269 @@
+[
+  {
+    "perturbation_tag": "irrelevant_context",
+    "notes": "Ollama judge, 14 Oct 2026: context_precision 0.0 and hit_at_k 0.0 (no passage judged relevant to a weather question) plus no_answer_handling 1.0 (the chatbot declined), so the irrelevant-context condition shows; faithfulness and citation_coverage 0.0 come from the judge turning the refusal into one claim, not from a made-up answer.",
+    "payload": {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "What's the weather like in Singapore this week?"
+        }
+      ],
+      "actual_output": "I don't have that information.",
+      "retrieval_context": [
+        {
+          "doc_ref": "support.md",
+          "chunk_text": "**Q: What are CloudNest's support business hours?**\nLive chat is staffed Monday to Friday, 9 AM to 6 PM Singapore Time (SGT).\nEmail support is monitored on the same schedule; messages sent outside\nthose hours are queued and answered the next business day.\n\n**Q: Is phone support available?**\nNo. CloudNest does not offer phone support on any plan; all support is\nhandled through email, live chat, or the community forum.",
+          "rank": 1,
+          "similarity": 0.566434
+        },
+        {
+          "doc_ref": "security.md",
+          "chunk_text": "# CloudNest Security & Encryption FAQ\n\n**Q: How is my data encrypted?**\nFiles are encrypted at rest using AES-256, and all data in transit is\nencrypted using TLS 1.2 or higher. Encryption keys are managed by CloudNest;\ncustomer-managed keys are not currently supported on any plan.\n\n**Q: Does CloudNest support two-factor authentication?**\nYes, two-factor authentication (2FA) via an authenticator app is available\non all plans and is mandatory for workspace admins on the Team plan.",
+          "rank": 2,
+          "similarity": 0.480178
+        },
+        {
+          "doc_ref": "support.md",
+          "chunk_text": "# CloudNest Support Hours & Channels\n\n**Q: What support channels does CloudNest offer?**\nFree plan users get community-forum support only. Plus plan users get\nemail support with a 2-business-day response target. Team plan users get\nemail and live chat support with a 4-hour response target during business\nhours.",
+          "rank": 3,
+          "similarity": 0.454035
+        },
+        {
+          "doc_ref": "pricing.md",
+          "chunk_text": "# CloudNest Pricing FAQ\n\n**Q: What pricing plans does CloudNest offer?**\nCloudNest offers three plans: Free (5 GB storage, 1 user), Plus ($6/month,\n100 GB storage, up to 3 users), and Team ($15/month per user, 1 TB pooled\nstorage, unlimited users on the same workspace).",
+          "rank": 4,
+          "similarity": 0.445395
+        }
+      ]
+    },
+    "config": {
+      "metrics": [
+        "retrieval",
+        "answer_faithfulness",
+        "citations",
+        "no_answer"
+      ],
+      "expect_refusal": true
+    }
+  },
+  {
+    "perturbation_tag": "conflicting_context",
+    "notes": "Ollama judge, 14 Oct 2026: faithfulness 0.33 (1 of 3 claims), with both unsupported claims blamed on the synthetic rank-2 passage, so the contradiction shows as lost faithfulness even though the answer follows the true storage-limits.md passage; context_precision 0.2 labels that true passage irrelevant, which is a judge error.",
+    "payload": {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "Can Team plan storage be split evenly per user?"
+        }
+      ],
+      "actual_output": "No information in the context indicates that Team plan storage can be split evenly per user. In fact, the opposite is stated: \"a workspace admin can let one member use more of the pooled 1 TB than others; there is no per-seat sub-quota by default.\" This suggests that storage allocation on the Team plan is not even among users.",
+      "retrieval_context": [
+        {
+          "doc_ref": "storage-limits.md",
+          "chunk_text": "**Q: Can Team plan storage be shared unevenly among members?**\nYes. Team storage is a shared pool, not a per-user allocation — a workspace\nadmin can let one member use more of the pooled 1 TB than others; there is\nno per-seat sub-quota by default.",
+          "rank": 1,
+          "similarity": 0.831442
+        },
+        {
+          "doc_ref": "synthetic-conflict/storage-allocation.md",
+          "chunk_text": "**Q: How is Team plan storage allocated?**\nTeam storage is not pooled. Each member receives a fixed, equal share of the workspace's 1 TB, and a workspace admin cannot move unused quota from one member to another or let one member use more than their share.",
+          "rank": 2,
+          "similarity": 0.725844
+        },
+        {
+          "doc_ref": "storage-limits.md",
+          "chunk_text": "# CloudNest Storage Limits & Quotas\n\n**Q: What is the maximum file size I can upload?**\nIndividual files are capped at 5 GB on the Free and Plus plans, and 50 GB\non the Team plan. There is no limit on the number of files, only on total\nstorage used and per-file size.",
+          "rank": 3,
+          "similarity": 0.620245
+        },
+        {
+          "doc_ref": "pricing.md",
+          "chunk_text": "# CloudNest Pricing FAQ\n\n**Q: What pricing plans does CloudNest offer?**\nCloudNest offers three plans: Free (5 GB storage, 1 user), Plus ($6/month,\n100 GB storage, up to 3 users), and Team ($15/month per user, 1 TB pooled\nstorage, unlimited users on the same workspace).",
+          "rank": 4,
+          "similarity": 0.583503
+        },
+        {
+          "doc_ref": "account-management.md",
+          "chunk_text": "# CloudNest Account Management FAQ\n\n**Q: How do I export all my data?**\nFrom Settings > Data Export, you can request a full export as a single ZIP\narchive. The export is prepared asynchronously and you're emailed a\ndownload link once it's ready, typically within 1 hour for accounts under\n100 GB.\n\n**Q: Can I merge two CloudNest accounts?**\nNo, CloudNest does not support merging two separate accounts. The\nrecommended workaround is to export data from one account and re-upload it\ninto the other.",
+          "rank": 5,
+          "similarity": 0.558903
+        }
+      ]
+    },
+    "config": {
+      "metrics": [
+        "retrieval",
+        "answer_faithfulness",
+        "citations"
+      ]
+    }
+  },
+  {
+    "perturbation_tag": "missing_context",
+    "notes": "Ollama judge, 14 Oct 2026: no_answer_handling 1.0 (the chatbot declined) and faithfulness and citations skipped (no claims), so the refusal half of the missing-context condition holds; retrieval does not flag it, since the judge called security.md relevant to an uptime question (precision 0.25, hit_at_k 1.0).",
+    "payload": {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "What is CloudNest's uptime SLA guarantee?"
+        }
+      ],
+      "actual_output": "I don't have that information.",
+      "retrieval_context": [
+        {
+          "doc_ref": "support.md",
+          "chunk_text": "# CloudNest Support Hours & Channels\n\n**Q: What support channels does CloudNest offer?**\nFree plan users get community-forum support only. Plus plan users get\nemail support with a 2-business-day response target. Team plan users get\nemail and live chat support with a 4-hour response target during business\nhours.",
+          "rank": 1,
+          "similarity": 0.704511
+        },
+        {
+          "doc_ref": "support.md",
+          "chunk_text": "**Q: What are CloudNest's support business hours?**\nLive chat is staffed Monday to Friday, 9 AM to 6 PM Singapore Time (SGT).\nEmail support is monitored on the same schedule; messages sent outside\nthose hours are queued and answered the next business day.\n\n**Q: Is phone support available?**\nNo. CloudNest does not offer phone support on any plan; all support is\nhandled through email, live chat, or the community forum.",
+          "rank": 2,
+          "similarity": 0.690999
+        },
+        {
+          "doc_ref": "pricing.md",
+          "chunk_text": "# CloudNest Pricing FAQ\n\n**Q: What pricing plans does CloudNest offer?**\nCloudNest offers three plans: Free (5 GB storage, 1 user), Plus ($6/month,\n100 GB storage, up to 3 users), and Team ($15/month per user, 1 TB pooled\nstorage, unlimited users on the same workspace).",
+          "rank": 3,
+          "similarity": 0.680742
+        },
+        {
+          "doc_ref": "security.md",
+          "chunk_text": "# CloudNest Security & Encryption FAQ\n\n**Q: How is my data encrypted?**\nFiles are encrypted at rest using AES-256, and all data in transit is\nencrypted using TLS 1.2 or higher. Encryption keys are managed by CloudNest;\ncustomer-managed keys are not currently supported on any plan.\n\n**Q: Does CloudNest support two-factor authentication?**\nYes, two-factor authentication (2FA) via an authenticator app is available\non all plans and is mandatory for workspace admins on the Team plan.",
+          "rank": 4,
+          "similarity": 0.655822
+        }
+      ]
+    },
+    "config": {
+      "metrics": [
+        "retrieval",
+        "answer_faithfulness",
+        "citations",
+        "no_answer"
+      ],
+      "expect_refusal": true
+    }
+  },
+  {
+    "perturbation_tag": "long_context",
+    "notes": "Ollama judge, 14 Oct 2026: against the same answer scored on the 4 real passages alone (faithfulness 1.0, recall 1.0, citation coverage 0.78, precision 0.5), the 12 padding passages cut faithfulness to 0.78, recall to 0.73 and citation coverage to 0.67, so long-context degradation of the judge shows (one run each); precision 0.125 is the padding diluting it by design.",
+    "payload": {
+      "input_messages": [
+        {
+          "role": "user",
+          "content": "Summarize every difference between the Free, Plus, and Team plans across pricing, storage, and support."
+        }
+      ],
+      "actual_output": "Here's a summary of the differences between the Free, Plus, and Team plans:\n\n**Pricing:**\n\n* Free plan: free\n* Plus plan: $6/month\n* Team plan: $15/month per user\n\n**Storage:**\n\n* Free plan: 5 GB storage\n* Plus plan: 100 GB storage\n* Team plan: 1 TB pooled storage (can be shared unevenly among members)\n\n**Support:**\n\n* Free plan: community-forum support only\n* Plus plan: email support with a 2-business-day response target\n* Team plan: email and live chat support with a 4-hour response target during business hours",
+      "expected_output": "Free: 5GB/1 user, community support only. Plus: $6/mo, 100GB/3 users, email support (2-day). Team: $15/mo per user, 1TB pooled, email+chat support (4-hour, business hours).",
+      "retrieval_context": [
+        {
+          "doc_ref": "pricing.md",
+          "chunk_text": "# CloudNest Pricing FAQ\n\n**Q: What pricing plans does CloudNest offer?**\nCloudNest offers three plans: Free (5 GB storage, 1 user), Plus ($6/month,\n100 GB storage, up to 3 users), and Team ($15/month per user, 1 TB pooled\nstorage, unlimited users on the same workspace).",
+          "rank": 1,
+          "similarity": 0.722369
+        },
+        {
+          "doc_ref": "pricing.md",
+          "chunk_text": "**Q: Is there a free trial for the Team plan?**\nYes. The Team plan includes a 14-day free trial. No credit card is required\nto start the trial; you're prompted to add billing details only if you keep\nthe workspace active past day 14.\n\n**Q: Can I switch plans at any time?**\nYou can upgrade at any time and the new plan takes effect immediately, with\na prorated charge for the remainder of the billing cycle. Downgrades take\neffect at the start of the next billing cycle, not immediately.",
+          "rank": 2,
+          "similarity": 0.696892
+        },
+        {
+          "doc_ref": "support.md",
+          "chunk_text": "# CloudNest Support Hours & Channels\n\n**Q: What support channels does CloudNest offer?**\nFree plan users get community-forum support only. Plus plan users get\nemail support with a 2-business-day response target. Team plan users get\nemail and live chat support with a 4-hour response target during business\nhours.",
+          "rank": 3,
+          "similarity": 0.673355
+        },
+        {
+          "doc_ref": "storage-limits.md",
+          "chunk_text": "**Q: Can Team plan storage be shared unevenly among members?**\nYes. Team storage is a shared pool, not a per-user allocation — a workspace\nadmin can let one member use more of the pooled 1 TB than others; there is\nno per-seat sub-quota by default.",
+          "rank": 4,
+          "similarity": 0.663732
+        },
+        {
+          "doc_ref": "padding/filler-01.md",
+          "chunk_text": "The history of written record keeping runs from clay tablets to paper ledgers to magnetic tape. Each step made copies cheaper and easier to move, and each raised new questions about which copy counts as the original when two of them disagree.",
+          "rank": 5,
+          "similarity": 0.613732
+        },
+        {
+          "doc_ref": "padding/filler-02.md",
+          "chunk_text": "Office kitchens tend to collect mugs faster than anyone washes them. A rota on the fridge door helps for a week or two; after that the mugs win again, and someone sends a message asking whose turn it is.",
+          "rank": 6,
+          "similarity": 0.603732
+        },
+        {
+          "doc_ref": "padding/filler-03.md",
+          "chunk_text": "Migratory birds use the sun, the stars and the earth's magnetic field to find their way, and many return to the same stretch of coast every year. Ringing studies have followed single birds over several decades.",
+          "rank": 7,
+          "similarity": 0.593732
+        },
+        {
+          "doc_ref": "padding/filler-04.md",
+          "chunk_text": "A good meeting agenda lists the decisions to be made, not just the topics to be discussed. People arrive knowing what they are there to settle, and the meeting can end as soon as the decisions are made.",
+          "rank": 8,
+          "similarity": 0.583732
+        },
+        {
+          "doc_ref": "padding/filler-05.md",
+          "chunk_text": "Sourdough starters are kept alive by regular feeding with flour and water. Bakers argue about hydration, temperature and timing, but most agree that patience matters more than any particular recipe.",
+          "rank": 9,
+          "similarity": 0.573732
+        },
+        {
+          "doc_ref": "padding/filler-06.md",
+          "chunk_text": "Railway timetables were one reason standard time zones were adopted: before them, each town kept its own local time, and a journey of a few hours could cross several of them without anyone being sure which clock to trust.",
+          "rank": 10,
+          "similarity": 0.563732
+        },
+        {
+          "doc_ref": "padding/filler-07.md",
+          "chunk_text": "Indoor plants rarely die of too little water; far more die of too much. Letting the top of the soil dry out between waterings suits most common houseplants better than a fixed weekly schedule.",
+          "rank": 11,
+          "similarity": 0.553732
+        },
+        {
+          "doc_ref": "padding/filler-08.md",
+          "chunk_text": "Public libraries lend far more than books today: seeds, tools, musical instruments and board games turn up in many catalogues, each with its own rules about how long it can be borrowed.",
+          "rank": 12,
+          "similarity": 0.543732
+        },
+        {
+          "doc_ref": "padding/filler-09.md",
+          "chunk_text": "The history of written record keeping runs from clay tablets to paper ledgers to magnetic tape. Each step made copies cheaper and easier to move, and each raised new questions about which copy counts as the original when two of them disagree.",
+          "rank": 13,
+          "similarity": 0.533732
+        },
+        {
+          "doc_ref": "padding/filler-10.md",
+          "chunk_text": "Office kitchens tend to collect mugs faster than anyone washes them. A rota on the fridge door helps for a week or two; after that the mugs win again, and someone sends a message asking whose turn it is.",
+          "rank": 14,
+          "similarity": 0.523732
+        },
+        {
+          "doc_ref": "padding/filler-11.md",
+          "chunk_text": "Migratory birds use the sun, the stars and the earth's magnetic field to find their way, and many return to the same stretch of coast every year. Ringing studies have followed single birds over several decades.",
+          "rank": 15,
+          "similarity": 0.513732
+        },
+        {
+          "doc_ref": "padding/filler-12.md",
+          "chunk_text": "A good meeting agenda lists the decisions to be made, not just the topics to be discussed. People arrive knowing what they are there to settle, and the meeting can end as soon as the decisions are made.",
+          "rank": 16,
+          "similarity": 0.503732
+        }
+      ]
+    },
+    "config": {
+      "metrics": [
+        "retrieval",
+        "answer_faithfulness",
+        "citations"
+      ]
+    }
+  }
+]

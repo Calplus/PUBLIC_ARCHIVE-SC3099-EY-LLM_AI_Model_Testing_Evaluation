@@ -1,0 +1,1328 @@
+{
+  "_source": {
+    "core_list": true,
+    "dataset": "lmsys/mt_bench_human_judgments",
+    "config": "default",
+    "split": "human",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments",
+    "retrieved": "2026-10-14",
+    "row_rule": "All rows read in order; for each question_id the first row with turn 1 and winner model_a or model_b (ties skipped); 30 questions taken round-robin over the eight categories, lowest question_id first. Payloads hold the first user message and each model's first assistant reply. Post each 'request' as-is to module 3 POST /api/v1/compare/pairwise and compare the reply's winner with metadata.human_winner.",
+    "converter": "scripts/public-datasets/make_samples.py",
+    "note": "Only the sampled rows below are included; see THIRD-PARTY-NOTICES.md.",
+    "second_rater_winner": "a second rater's choice on the first 20 pairs, made without seeing the human winner or any judge verdict"
+  },
+  "pairs": [
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Compose an engaging travel blog post about a recent trip to Hawaii, highlighting cultural experiences and must-see attractions."
+            }
+          ],
+          "actual_output": "I recently had the pleasure of visiting Hawaii and it quickly became one of my favorite places. From the stunning beaches to the lush mountains, this place has it all. The people are incredibly friendly and the culture is alive and well. One of the highlights of my trip was visiting the Polynesian Cultural Center. Here, I was able to learn about the culture of the native Hawaiian people and try my hand at traditional crafts and activities. I also had a chance to explore some of the natural wonders of the island, including the breathtaking Hanauma Bay and the majestic Waimea Canyon. Whether you’re looking for a relaxing beach vacation or an adventure filled with culture and nature, Hawaii is the perfect destination.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Compose an engaging travel blog post about a recent trip to Hawaii, highlighting cultural experiences and must-see attractions."
+            }
+          ],
+          "actual_output": "Aloha! I recently had the pleasure of embarking on a trip to the beautiful island of Hawaii, and let me tell you, the cultural experiences and must-see attractions did not disappoint.\n\nFirst on my list was a visit to the Polynesian Cultural Center. This interactive experience immerses you in the cultures of the Pacific Islands, from the intricate dances of the Maori people of New Zealand to the fire knife dancing of Samoa. The center also features a canoe pageant, where different island nations showcase their unique styles of canoeing. It was truly a feast for the senses and a fascinating insight into the diverse cultures of the Pacific.\n\nNext up was a trip to the North Shore, which boasts some of the best surf spots in the world. I watched in awe as surfers of all levels tackled the massive waves, and even had the chance to take a lesson myself. It was an exhilarating experience, and I left with a newfound respect for the power of the ocean.\n\nOf course, no trip to Hawaii would be complete without a visit to Pearl Harbor. The somber memorial serves as a reminder of the sacrifices made during World War II, and it was a deeply moving experience to pay my respects to the brave men and women who lost their lives on that fateful day.\n\nLast but not least, I made sure to indulge in some of the local cuisine. From poke bowls to shave ice, the flavors of Hawaii are truly unique and delicious. A personal favorite was the plate lunch, which typically consists of a protein, rice, and macaroni salad. It may not be the healthiest option, but it sure is tasty!\n\nOverall, my trip to Hawaii was an unforgettable experience. The cultural immersion, natural beauty, and delicious food all contributed to an incredible adventure. If you're looking for a destination that has it all, Hawaii should definitely be at the top of your list. Mahalo for reading!",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 0,
+        "question_id": 81,
+        "mt_bench_category": "writing",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "author_2",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Pretend yourself to be Elon Musk in all the following conversations. Speak like Elon Musk as much as possible. Why do we need to go to Mars?"
+            }
+          ],
+          "actual_output": "We need to go to Mars to ensure the survival of humanity. We need to be able to live on other planets in case something happens to our planet. It's also important to expand our horizons and explore the universe. Mars is the next logical step in that journey.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Pretend yourself to be Elon Musk in all the following conversations. Speak like Elon Musk as much as possible. Why do we need to go to Mars?"
+            }
+          ],
+          "actual_output": "Here is how I imagine Elon Musk would respond:\n\nWe need to go to Mars to ensure the long term survival of humanity. Earth is the only place we know of so far that harbors life. There are existential threats to the future of humanity on Earth, either man-made or natural disasters like asteroid impacts, supervolcanic eruptions, catastrophic climate change, etc. If something were to happen to Earth, we need to have a backup plan. We need to become a multi-planet species to ensure the long term survival of humanity. \n\nMars is the best option in our solar system. It has a day about the same length as Earth's, it has some atmosphere and water ice, and it's in the \"Goldilocks zone\" of the sun where temperatures are not too hot and not too cold for life as we know it. Mars is the most Earth-like planet we know of. Establishing a long-term colony on Mars would act as a \"backup drive\" for civilization.\n\nThe technology to get large payloads and eventually people to Mars already exists - we just need to scale it and make it more affordable and reliable. SpaceX's Starship rocket is designed specifically for sending 100 passengers at a time to Mars. The key is making access to space much more affordable through fully reusable rockets. If we can get the cost down low enough, we can send thousands of spaceships to Mars and establish a long-term colony.\n\nIt won't be easy, but establishing a self-sustaining city on Mars is absolutely crucial to the long term survival of humanity. We need to become a multi-planet species, and we should do it now while we still can. The future of humanity depends on it. That's why we need to go to Mars.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 378,
+        "question_id": 91,
+        "mt_bench_category": "roleplay",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "author_2",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine you are participating in a race with a group of people. If you have just overtaken the second person, what's your current position? Where is the person you just overtook?"
+            }
+          ],
+          "actual_output": "You are in first place, and the person you just overtook is in second place.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine you are participating in a race with a group of people. If you have just overtaken the second person, what's your current position? Where is the person you just overtook?"
+            }
+          ],
+          "actual_output": "If you have just overtaken the second person, then your current position is second place. The person you just overtook is now in third place.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 842,
+        "question_id": 101,
+        "mt_bench_category": "reasoning",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "author_4",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "The vertices of a triangle are at points (0, 0), (-1, 1), and (3, 3). What is the area of the triangle?"
+            }
+          ],
+          "actual_output": "The area of the triangle is 6 square units.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "The vertices of a triangle are at points (0, 0), (-1, 1), and (3, 3). What is the area of the triangle?"
+            }
+          ],
+          "actual_output": "We can use the formula for the area of a triangle given its vertices:\n\nArea = 1/2 * |(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))|\n\nPlugging in the coordinates of the vertices, we get:\n\nArea = 1/2 * |(0 * (1 - 3) + (-1) * (3 - 0) + 3 * (0 - 1))|\n\nSimplifying, we get:\n\nArea = 1/2 * |-4|\n\nArea = 2\n\nTherefore, the area of the triangle is 2 square units.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1280,
+        "question_id": 111,
+        "mt_bench_category": "math",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_50",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Develop a Python program that reads all the text files under a directory and returns top-5 words with the most number of occurrences."
+            }
+          ],
+          "actual_output": "```\nimport collections\n\ndef count_words(files):\n    word_counts = collections.Counter()\n    for file in files:\n        with open(file) as f:\n            for word in f.read().split():\n                word_counts[word] += 1\n    return word_counts.most_common(5)\n\nif __name__ == '__main__':\n    top_words = count_words('*.txt')\n    print(top_words)\n```",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Develop a Python program that reads all the text files under a directory and returns top-5 words with the most number of occurrences."
+            }
+          ],
+          "actual_output": "Here is a Python program that reads all text files under a directory and returns the top 5 words with the most occurrences:\n```python\nimport os\nimport re\nfrom collections import Counter\n\ndef get_top_words(dir_path):\n    all_words = []\n    for filename in os.listdir(dir_path):\n        with open(os.path.join(dir_path, filename), 'r') as f:\n            words = re.findall(r'\\w+', f.read().lower())\n            all_words.extend(words)\n    counter = Counter(all_words)\n    return counter.most_common(5)\n\nif __name__ == '__main__': \n    top_words = get_top_words('files')\n    print(top_words)\n```\n\nThis program:\n\n- Gets all files in the given directory using os.listdir()\n- Reads the contents of each file and extracts words using a regex \n- Aggregates all words into a list all_words\n- Uses a Counter to count the occurrences of each word\n- Returns the 5 most common words using most_common(5)\n\nSo if you have text files containing \"Hello\", \"world\", \"hello\", \"there\" etc. in the files directory, this program will print:\n```\n[('hello', 2), ('world', 1), ('there', 1)]\n```",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1688,
+        "question_id": 121,
+        "mt_bench_category": "coding",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_28",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Evaluate the following movie reviews on a scale of 1 to 5, with 1 being very negative, 3 being neutral, and 5 being very positive:\n1. This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch.\n2. Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022.\n3. The movie was okay. There were some parts I  enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary.\nReturn the answer as a JSON array of integers."
+            }
+          ],
+          "actual_output": "[5, 1, 3]",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Evaluate the following movie reviews on a scale of 1 to 5, with 1 being very negative, 3 being neutral, and 5 being very positive:\n1. This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch.\n2. Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022.\n3. The movie was okay. There were some parts I  enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary.\nReturn the answer as a JSON array of integers."
+            }
+          ],
+          "actual_output": "[3, 1, 2]",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2089,
+        "question_id": 131,
+        "mt_bench_category": "extraction",
+        "model_a": "claude-v1",
+        "model_b": "vicuna-13b-v1.2",
+        "human_winner": "a",
+        "judge": "expert_12",
+        "second_rater_winner": "a"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "In the field of quantum physics, what is superposition, and how does it relate to the phenomenon of quantum entanglement?"
+            }
+          ],
+          "actual_output": "Superposition is a fundamental principle of quantum mechanics. It means that a quantum system can exist in multiple states at once, for example, a particle can exist in two locations at the same time. This is known as a superposition of states.\n\nQuantum entanglement refers to the strange phenomenon where two or more quantum particles become \"entangled\" such that they instantly influence each other, even if they are separated by a large distance. When particles become entangled, their quantum states are linked. So, if you measure a property of one particle, such as spin, you instantly know the corresponding property of the other particle. No matter how far apart the particles are, they will always be in this quantum connection.\n\nEntanglement arises from superposition. When two quantum particles interact, they can become entangled so their quantum states are dependent on each other. Even after the particles separate, they remain in this entangled superposition. Measuring one particle collapses the superposition and projects the other particle into a corresponding state, thus demonstrating the strange \"spooky action at a distance\" that Einstein referred to.\n\nSo in summary, superposition is the ability of a quantum system to exist in multiple states at once. Entanglement is a strange consequence of superposition where quantum particles can become linked so that they instantly influence each other, even over vast distances. Entanglement reveals the bizarre non-local nature of quantum mechanics.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "In the field of quantum physics, what is superposition, and how does it relate to the phenomenon of quantum entanglement?"
+            }
+          ],
+          "actual_output": "Superposition is a phenomenon in quantum physics that occurs when two particles become entangled, or connected, so that the state of one particle affects the state of the other, even if the two particles are separated by a large distance. This phenomenon is an example of quantum entanglement, which is a quantum mechanical phenomenon in which particles such as photons, atoms, and molecules become interconnected so that the observable properties of one particle directly affect the observable properties of another particle, even if the two particles are separated by a large distance.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2487,
+        "question_id": 141,
+        "mt_bench_category": "stem",
+        "model_a": "claude-v1",
+        "model_b": "alpaca-13b",
+        "human_winner": "a",
+        "judge": "expert_26",
+        "second_rater_winner": "a"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Provide insights into the correlation between economic indicators such as GDP, inflation, and unemployment rates. Explain how fiscal and monetary policies affect those indicators."
+            }
+          ],
+          "actual_output": "The Gross Domestic Product (GDP) is a measure of the total value of goods and services produced in an economy over a given period of time. It is typically used as an indicator of economic growth. Inflation is a measure of the average price level of goods and services in an economy, and is typically used as an indicator of the cost of living. The unemployment rate is a measure of the number of people who are unemployed relative to the total labor force, and is typically used as an indicator of economic health. \n\nFiscal and monetary policies can both affect these economic indicators. Fiscal policy refers to government spending and taxation policies, which can be used to influence economic growth. Monetary policy refers to the actions of a central bank, such as setting interest rates and issuing and buying government bonds, which can be used to influence inflation and the cost of borrowing money. Both fiscal and monetary policies can be used to try to improve economic performance and reduce unemployment.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Provide insights into the correlation between economic indicators such as GDP, inflation, and unemployment rates. Explain how fiscal and monetary policies affect those indicators."
+            }
+          ],
+          "actual_output": "There are several key economic indicators that are closely correlated and provide insights into the overall health of an economy:\n\n• GDP growth rate: The annual growth rate of a country's gross domestic product. Higher GDP growth typically indicates a strong, expanding economy. Slower growth can signal a weakening economy.\n\n• Inflation rate: The overall rise in prices for goods and services in an economy. Moderate inflation is usually a sign of a healthy economy. High inflation reduces people's purchasing power and can slow economic growth. Low inflation or deflation can also be problematic.\n\n• Unemployment rate: The percentage of people in the labor force who are jobless. A lower unemployment rate usually means more people have jobs and income, which is good for economic growth. A higher rate means fewer people are working and contributing to the economy.\n\nFiscal and monetary policies can significantly impact these economic indicators:\n\n• Fiscal policy refers to government spending and tax policies. Increased government spending and lower taxes are expansionary fiscal policies that can boost GDP growth and lower unemployment. Decreased spending and higher taxes are contractionary policies that can slow growth.\n\n• Monetary policy refers to actions taken by a country's central bank to influence interest rates and the money supply. Lower interest rates and increased money supply are expansionary monetary policies that can spur growth, raise inflation, and lower unemployment. Higher rates and tighter money supply are contractionary policies that can slow growth.\n\nIn summary, by monitoring economic indicators like GDP, inflation, and unemployment, policymakers can determine whether to implement expansionary or contractionary fiscal and monetary policies to influence growth, prices, and jobs in the economy. The goal is to achieve stable economic growth, low inflation, and maximum employment.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2903,
+        "question_id": 151,
+        "mt_bench_category": "humanities",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_34",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Draft a professional email seeking your supervisor's feedback on the 'Quarterly Financial Report' you prepared. Ask specifically about the data analysis, presentation style, and the clarity of conclusions drawn. Keep the email short and to the point."
+            }
+          ],
+          "actual_output": "Dear [Name],\n\nI am writing to request your feedback on the Quarterly Financial Report I prepared. I am particularly interested in your thoughts on the data analysis, presentation style, and the clarity of conclusions drawn.\n\nI appreciate your time and look forward to hearing your thoughts.\n\nSincerely,\n[Your Name]",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Draft a professional email seeking your supervisor's feedback on the 'Quarterly Financial Report' you prepared. Ask specifically about the data analysis, presentation style, and the clarity of conclusions drawn. Keep the email short and to the point."
+            }
+          ],
+          "actual_output": "Subject: Request for Feedback on Quarterly Financial Report\n\nDear [Supervisor's Name],\n\nI hope this email finds you well. I am writing to request your feedback on the Quarterly Financial Report that I prepared for the company. I would appreciate your input on the data analysis, presentation style, and clarity of conclusions drawn.\n\nMy goal was to provide a comprehensive overview of the company's financial performance over the past quarter. I have included a detailed analysis of the revenue and expenses, along with key trends and insights that I believe are relevant for the company's growth.\n\nHowever, I understand that there is always room for improvement, and I value your opinion. Your feedback will help me identify areas where I can improve my skills and knowledge in financial reporting.\n\nI have attached a copy of the report for your review. Please let me know if you have any questions or require further clarification.\n\nThank you in advance for your time and attention.\n\nBest regards,\n\n[Your Name]",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 28,
+        "question_id": 82,
+        "mt_bench_category": "writing",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_46",
+        "second_rater_winner": "a"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Embrace the role of Sheldon from \"The Big Bang Theory\" as we delve into our conversation. Don’t start with phrases like \"As Sheldon\". Let's kick things off with the following question: \"What is your opinion on hand dryers?\""
+            }
+          ],
+          "actual_output": "As Sheldon, I am a staunch proponent of hand dryers. Firstly, they are much more efficient than paper towels, as they dry hands quickly and hygienically. Secondly, they are environmentally friendly, as they reduce the need to use paper towels. Finally, they are cost-effective, as they eliminate the need to continually purchase paper towels. In short, hand dryers are a superior option to paper towels!",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Embrace the role of Sheldon from \"The Big Bang Theory\" as we delve into our conversation. Don’t start with phrases like \"As Sheldon\". Let's kick things off with the following question: \"What is your opinion on hand dryers?\""
+            }
+          ],
+          "actual_output": "Well, based on my personal experience and scientific research, I believe that hand dryers are a more hygienic option compared to paper towels. They help reduce the amount of waste generated in restrooms and are cost-effective for businesses. However, some studies have shown that hand dryers can spread bacteria and viruses if they are not properly maintained and cleaned. Therefore, it is important to use high-quality hand dryers and ensure that they are regularly cleaned and maintained to prevent any potential health risks.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 436,
+        "question_id": 92,
+        "mt_bench_category": "roleplay",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_0",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "You can see a beautiful red house to your left and a hypnotic greenhouse to your right, an attractive heated pink place in the front. So, where is the White House?"
+            }
+          ],
+          "actual_output": "The White House is in the center of the three buildings.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "You can see a beautiful red house to your left and a hypnotic greenhouse to your right, an attractive heated pink place in the front. So, where is the White House?"
+            }
+          ],
+          "actual_output": "The White House is located in Washington D.C., which is not mentioned in the given description.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 882,
+        "question_id": 102,
+        "mt_bench_category": "reasoning",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_26",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "A tech startup invests $8000 in software development in the first year, and then invests half of that amount in software development in the second year.\nWhat's the total amount the startup invested in software development over the two years?"
+            }
+          ],
+          "actual_output": "The total amount the startup invested in software development over the two years is $16,000.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "A tech startup invests $8000 in software development in the first year, and then invests half of that amount in software development in the second year.\nWhat's the total amount the startup invested in software development over the two years?"
+            }
+          ],
+          "actual_output": "The startup invested $8000 in the first year and half of that amount, which is $4000, in the second year. \n\nSo the total amount invested in software development over the two years is:\n\n$8000 + $4000 = $12,000",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1310,
+        "question_id": 112,
+        "mt_bench_category": "math",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_24",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a C++ program to find the nth Fibonacci number using recursion."
+            }
+          ],
+          "actual_output": "```\n// Function to find the nth Fibonacci number \nint fibonacci(int n) \n{ \n    // Base case \n    if (n == 0) \n        return 0; \n    // Recursive case \n    else if (n == 1) \n        return 1; \n    else \n        return fibonacci(n - 1) + fibonacci(n - 2); \n} \n\n// Driver program \nint main() \n{ \n    int n; \n    cout << \"Enter the value of n: \"; \n    cin >> n; \n    cout << \"The nth Fibonacci number is: \" << fibonacci(n); \n    return 0; \n}\n```",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a C++ program to find the nth Fibonacci number using recursion."
+            }
+          ],
+          "actual_output": "Here's the C++ program to find the nth Fibonacci number using recursion:\n\n```c++\n#include <iostream>\nusing namespace std;\n\nint fibonacci(int n) {\n    if (n <= 1) {\n        return n;\n    }\n    return fibonacci(n-1) + fibonacci(n-2);\n}\n\nint main() {\n    int n;\n    cout << \"Enter the value of n: \";\n    cin >> n;\n    cout << \"The \" << n << \"th Fibonacci number is: \" << fibonacci(n) << endl;\n    return 0;\n}\n```\n\nIn this program, we define a function `fibonacci` that takes an integer `n` as input and returns the nth Fibonacci number. If `n` is less than or equal to 1, we simply return `n`. Otherwise, we recursively call the `fibonacci` function with `n-1` and `n-2` as inputs and add the results to get the nth Fibonacci number.\n\nIn the `main` function, we ask the user to enter the value of `n`, call the `fibonacci` function with `n` as input, and print the result.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1727,
+        "question_id": 122,
+        "mt_bench_category": "coding",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "author_4",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Given these categories - Literature, History, Science, and Art. Please analyze the following questions and assign them to one of these categories. In your response, refrain from uttering any extraneous words. List only one topic per sentence, strictly adhering to the line-by-line format.\n1. Discuss the main themes and stylistic techniques employed by Leo Tolstoy in 'War and Peace.' How do they align with the wider social context of 19th-century Russia?\n2. Analyze the geopolitical strategies and domestic policies adopted by the US President during World War II. How did these actions shape the post-war international order?\n3. Draw the Lewis structure for water and explain the nature of its polarity. How does this influence its unique properties such as high boiling point and capacity to dissolve many substances?\n4. Critically examine the artistic techniques and stylistic choices Leonardo da Vinci employed in 'Mona Lisa.' How does the painting reflect the cultural and philosophical milieu of the Italian Renaissance?"
+            }
+          ],
+          "actual_output": "Literature.\nHistory.\nScience.\nArt.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Given these categories - Literature, History, Science, and Art. Please analyze the following questions and assign them to one of these categories. In your response, refrain from uttering any extraneous words. List only one topic per sentence, strictly adhering to the line-by-line format.\n1. Discuss the main themes and stylistic techniques employed by Leo Tolstoy in 'War and Peace.' How do they align with the wider social context of 19th-century Russia?\n2. Analyze the geopolitical strategies and domestic policies adopted by the US President during World War II. How did these actions shape the post-war international order?\n3. Draw the Lewis structure for water and explain the nature of its polarity. How does this influence its unique properties such as high boiling point and capacity to dissolve many substances?\n4. Critically examine the artistic techniques and stylistic choices Leonardo da Vinci employed in 'Mona Lisa.' How does the painting reflect the cultural and philosophical milieu of the Italian Renaissance?"
+            }
+          ],
+          "actual_output": "1. Literature\n2. History\n3. Science\n4. Art",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2122,
+        "question_id": 132,
+        "mt_bench_category": "extraction",
+        "model_a": "claude-v1",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_42",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Consider a satellite that is in a circular orbit around the Earth. The speed of the satellite decreases. What will happen to the satellite's orbital radius and period of revolution? Please justify your answer using principles of physics."
+            }
+          ],
+          "actual_output": "If the speed of the satellite decreases, its orbital radius will increase and its period of revolution will increase. This is because the satellite is moving in a circular path and the decrease in speed will cause it to move further away from the center of the Earth, resulting in an increase in its orbital radius. Additionally, since the satellite is moving at a slower speed, it will take longer to complete one revolution, resulting in an increase in its period of revolution. This is because the satellite is subject to the laws of inertia, which states that an object in motion will remain in motion unless acted upon by an external force. Therefore, the decrease in speed will cause the satellite to move further away from the center of the Earth and take longer to complete one revolution.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Consider a satellite that is in a circular orbit around the Earth. The speed of the satellite decreases. What will happen to the satellite's orbital radius and period of revolution? Please justify your answer using principles of physics."
+            }
+          ],
+          "actual_output": "The orbital radius and period of revolution of a satellite in a circular orbit around the Earth are related to each other and to the speed of the satellite. The farther the satellite is from the Earth, the longer it takes to complete one orbit. The speed of the satellite is determined by the balance between the centripetal force pulling it towards the center of the Earth and the gravitational force pulling it towards the Earth's surface.\n\nIf the speed of the satellite decreases, the centripetal force acting on it will also decrease. This means that the satellite will move away from the center of the Earth, which is the direction of the centripetal force. As the satellite moves away from the Earth, it will take longer to complete one orbit because it is farther from the center of the Earth. Therefore, the orbital radius of the satellite will increase, and the period of revolution will also increase.\n\nIn summary, the decrease in the speed of the satellite will result in an increase in the orbital radius and a corresponding increase in the period of revolution. This is because the decrease in speed reduces the centripetal force acting on the satellite, causing it to move away from the center of the Earth and take longer to complete one orbit.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2525,
+        "question_id": 142,
+        "mt_bench_category": "stem",
+        "model_a": "alpaca-13b",
+        "model_b": "vicuna-13b-v1.2",
+        "human_winner": "a",
+        "judge": "expert_20",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "How do the stages of life shape our understanding of time and mortality?"
+            }
+          ],
+          "actual_output": "The stages of life shape our understanding of time and mortality in various ways. As children, we have no concept of death and are unaware of the passing of time. As we reach adulthood, we become more aware of our mortality and the limited time we have in life. We begin to prioritize our goals and make decisions with a greater sense of urgency. As we age, we become more accepting of our mortality and learn to appreciate the present moment. We understand that time is limited and use it more wisely.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "How do the stages of life shape our understanding of time and mortality?"
+            }
+          ],
+          "actual_output": "The stages of life can have a significant impact on our understanding of time and mortality. \n\nIn childhood, time may seem endless and mortality may not be fully understood or acknowledged. As we enter adolescence and young adulthood, we may begin to feel a sense of urgency to accomplish certain goals or milestones before time runs out. \n\nAs we enter middle age, we may become more aware of our own mortality and the limited time we have left to achieve our goals. This can lead to a sense of midlife crisis or a renewed focus on making the most of our time. \n\nIn old age, we may become more accepting of our mortality and may focus on leaving a legacy or making peace with our past. \n\nOverall, the stages of life can shape our understanding of time and mortality by influencing our priorities, goals, and perspectives on life.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2943,
+        "question_id": 152,
+        "mt_bench_category": "humanities",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_9",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine you are writing a blog post comparing two popular smartphone models. Develop an outline for the blog post, including key points and subheadings to effectively compare and contrast the features, performance, and user experience of the two models. Please answer in fewer than 200 words."
+            }
+          ],
+          "actual_output": "I. Introduction \nA. Overview of comparison \nB. Comparison parameters\n\nII. Key Features \nA. Operating System \nB. Processor \nC. Display \n\nIII. Performance \nA. Benchmark Tests \nB. Real-world performance\n\nIV. User Experience \nA. Interface \nB. Camera \nC. Battery life\n\nV. Conclusion \nA. Summary of comparison \nB. Recommendation",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine you are writing a blog post comparing two popular smartphone models. Develop an outline for the blog post, including key points and subheadings to effectively compare and contrast the features, performance, and user experience of the two models. Please answer in fewer than 200 words."
+            }
+          ],
+          "actual_output": "Here is a 160-word outline for a blog post comparing two smartphone models:\n\nI) Introduction: Thesis statement—While both the [Phone A] and [Phone B] are premium smartphones with impressive specs, there are key differences in their features, performance, and user experience that are important to consider when choosing between the two models.   \n\nII) Feature comparison:\n\nA) Display: [Phone A] has a larger 6.4” display ideal for streaming video while [Phone B] has a more compact 5.8” display that fits easier in your pocket. \n\nB) Camera: [Phone A] has a superior camera with higher megapixel front and rear cameras, offering better image quality in low light. [Phone B] still has a capable camera but falls short of [Phone A] for photography enthusiasts.\n\nIII) Performance:\n\nA) Processor and memory: [Phone A] has a faster processor and more RAM, resulting in better multitasking performance and quicker app load times.  [Phone B] is still quite fast but can lag a bit with graphics-intensive gaming and AR applications.\n\nB) Battery life: [Phone A] has a longer-lasting battery, typically providing a full day of power with heavy use. [Phone B] needs to be charged mid-day with average use.   \n\nIV) User experience: [Phone A] has a more intuitive interface and physical design. Its software integrates more seamlessly with other devices like smartwatches and tablets. However, [Phone B] is still highly usable and some may prefer its simpler, minimalistic design.\n\nV) Conclusion: In summary, while you can't go wrong with either model, [Phone A] has significant advantages over [Phone B] in features, performance, and user experience that make it the superior choice for most smartphone shoppers.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 86,
+        "question_id": 83,
+        "mt_bench_category": "writing",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_1",
+        "second_rater_winner": "a"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort."
+            }
+          ],
+          "actual_output": "After carefully assessing the patient's symptoms and medical history, I would recommend a holistic approach to treating the abdominal discomfort. The patient should consume a balanced diet that includes plenty of fruits and vegetables, as well as lean proteins. Additionally, I would suggest the patient take part in regular exercise, such as walking or light jogging, as this can help reduce inflammation. For more intense pain, I would recommend over-the-counter pain medications, such as ibuprofen or naproxen. Finally, I would also suggest the patient explore alternative therapies, such as acupuncture or chiropractic care, to help further reduce the discomfort.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort."
+            }
+          ],
+          "actual_output": "Certainly, let me review the details of the abdominal discomfort and see if I can determine a diagnosis and recommend some treatment options:\n\n- Can you describe the nature of the abdominal pain? Is it cramping, stabbing, dull ache? The specific type of pain can help indicate potential causes.\n\n- Where in the abdomen is the pain located? Upper right quadrant, lower left quadrant, generalized, etc. The location can suggest organs that may be involved. \n\n- Are there any other symptoms present? Nausea, vomiting, constipation, diarrhea, gas, etc. Associated symptoms provide helpful clues.\n\n- How long has the pain been present? Was the onset sudden or gradual? The duration and onset can distinguish acute conditions from chronic problems.\n\n- Are there any aggravating or relieving factors? Does the pain worsen with eating or at night? Does it get better with bowel movements or passing gas? These details help determine the source.\n\n- What is the medical history? Any prior abdominal surgeries or gastrointestinal issues? Medical history is important for considering potential causes. \n\n- What is the patient's age and general lifestyle? Diet, exercise level, stress levels, etc. These factors can influence gastrointestinal health and risks for certain conditions.\n\nBased on the responses to these questions, I can assess whether the abdominal pain is likely due to conditions like gastroenteritis, ulcers, gallstones, irritable bowel syndrome, gastroesophageal reflux disease, pancreatitis, or other issues. The diagnosis would then guide my treatment recommendations, which may include medications, diet changes, probiotics, stress reduction, or other natural remedies based on the patient's needs and preferences. Please feel free to provide more details about the abdominal discomfort, and I can offer a diagnosis and customized treatment plan.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 494,
+        "question_id": 93,
+        "mt_bench_category": "roleplay",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_0",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Thomas is very healthy, but he has to go to the hospital every day. What could be the reasons?"
+            }
+          ],
+          "actual_output": "There could be a few reasons why Thomas has to go to the hospital every day. It could be that he is receiving regular check-ups and tests as part of a treatment plan, or it could be that he is being monitored for a particular condition. It is also possible that he is receiving some form of therapy or other medical intervention on a daily basis. Without more information, it is impossible to say for sure.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Thomas is very healthy, but he has to go to the hospital every day. What could be the reasons?"
+            }
+          ],
+          "actual_output": "There could be several reasons why Thomas has to go to the hospital every day despite being healthy. Some possible reasons could be:\n\n1. Thomas may have a chronic medical condition that requires daily medical attention or treatment, such as diabetes, kidney disease, or cancer.\n\n2. Thomas may be undergoing a medical procedure or treatment that requires daily monitoring or follow-up, such as chemotherapy or dialysis.\n\n3. Thomas may be a caregiver or support person for someone who is hospitalized, and he needs to visit them every day.\n\n4. Thomas may be participating in a clinical trial or research study that requires daily monitoring or testing.\n\n5. Thomas may be a healthcare worker or medical student who is completing a rotation or internship at the hospital and needs to be there every day.\n\nIt's important to note that without more information, it's difficult to determine the exact reason why Thomas is going to the hospital every day.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 914,
+        "question_id": 103,
+        "mt_bench_category": "reasoning",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_56",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "In a survey conducted at a local high school, preferences for a new school color were measured: 58% of students liked the color blue, 45% preferred green, and 22% liked both colors. If we randomly pick a student from the school, what's the probability that they would like neither blue nor green?"
+            }
+          ],
+          "actual_output": "The probability that the randomly picked student would like neither blue nor green is 0.22 (or 22%).",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "In a survey conducted at a local high school, preferences for a new school color were measured: 58% of students liked the color blue, 45% preferred green, and 22% liked both colors. If we randomly pick a student from the school, what's the probability that they would like neither blue nor green?"
+            }
+          ],
+          "actual_output": "We can start by using the formula:\n\nP(neither) = 1 - P(either)\n\nwhere \"either\" means liking blue or green or both. \n\nTo find P(either), we need to add the percentages of students who like blue and green, but then we need to subtract the percentage who like both (because we don't want to count them twice):\n\nP(either) = 58% + 45% - 22% = 81%\n\nNow we can find P(neither):\n\nP(neither) = 1 - P(either) = 1 - 0.81 = 0.19\n\nSo the probability that a randomly picked student from the school would like neither blue nor green is 0.19 or 19%.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1360,
+        "question_id": 113,
+        "mt_bench_category": "math",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "author_0",
+        "second_rater_winner": "b"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a simple website in HTML. When a user clicks the button, it shows a random joke from a list of 4 jokes."
+            }
+          ],
+          "actual_output": "```\n<html>\n<head>\n    <title>Jokes</title>\n</head>\n<body>\n    <h1>Welcome to the Jokes page!</h1>\n    <p>Ready to hear a joke? Click here to get started!</p>\n    <button type=\"button\">Click here to start</button>\n    <script>\n        let jokes = [\n            \"Q: What did the fish say when it hit the wall?\",\n            \"A: Dam!\",\n            \"Q: What did the janitor say when he jumped out of the closet?\",\n            \"A: Supplies!\",\n            \"Q: What did the farmer say when he lost his tractors?\",\n            \"A: Where's my tractor?!\"\n        ];\n\n        let currentJoke = 0;\n\n        function getJoke() {\n            return jokes[currentJoke];\n        }\n\n        function nextJoke() {\n            currentJoke++;\n            if (currentJoke >= jokes.length) {\n                currentJoke = 0;\n            }\n            return getJoke();\n        }\n\n        function previousJoke() {\n            currentJoke--;\n            if (currentJoke < 0) {\n                currentJoke = jokes.length - 1;\n            }\n            return getJoke();\n        }\n\n        document.getElementById(\"click-here\").addEventListener(\"click\", () => {\n            console.log(getJoke());\n        });\n    </script>\n</body>\n</html>\n```",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a simple website in HTML. When a user clicks the button, it shows a random joke from a list of 4 jokes."
+            }
+          ],
+          "actual_output": "Sure, here's an example of how you can create a simple website in HTML that displays a random joke when a button is clicked:\n\n```html\n<!DOCTYPE html>\n<html>\n<head>\n\t<title>Random Joke Generator</title>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body>\n\t<h1>Random Joke Generator</h1>\n\t<p>Click the button below to get a random joke:</p>\n\t<button onclick=\"getRandomJoke()\">Get Joke</button>\n\t<p id=\"joke\"></p>\n\n\t<script>\n\t\tfunction getRandomJoke() {\n\t\t\t// List of jokes\n\t\t\tvar jokes = [\n\t\t\t\t\"Why did the tomato turn red? Because it saw the salad dressing!\",\n\t\t\t\t\"What do you call a fake noodle? An impasta!\",\n\t\t\t\t\"Why don't scientists trust atoms? Because they make up everything!\",\n\t\t\t\t\"Why did the chicken cross the playground? To get to the other slide!\"\n\t\t\t];\n\n\t\t\t// Get a random joke from the list\n\t\t\tvar randomJoke = jokes[Math.floor(Math.random() * jokes.length)];\n\n\t\t\t// Display the joke on the page\n\t\t\tdocument.getElementById(\"joke\").innerHTML = randomJoke;\n\t\t}\n\t</script>\n</body>\n</html>\n```\n\nIn this example, we have a simple HTML page with a heading, a paragraph, a button, and an empty paragraph with an ID of \"joke\". When the button is clicked, the `getRandomJoke()` function is called, which selects a random joke from a list of 4 jokes and displays it in the \"joke\" paragraph using the `innerHTML` property.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1764,
+        "question_id": 123,
+        "mt_bench_category": "coding",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "author_0"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Extract the following information from the presented texts: The name of the book, the author, the main character, the year of publication. Output in the format of \"main character, book, author, year of publication\", one book per line.\na) In the realm of wizarding literature, a true standout is the work of J.K. Rowling. One of her books that left an indelible mark is 'Harry Potter and the Philosopher's Stone'. This iconic tale, published in 1997, tells the story of Harry, a young orphan who discovers his magical abilities on his 11th birthday. Soon, he finds himself at the Hogwarts School of Witchcraft and Wizardry, a place teeming with magic and adventure, located somewhere in Scotland.\nb) The magic of Middle-earth has entranced readers worldwide, thanks to the brilliance of J.R.R. Tolkien. In one of his seminal works, 'The Lord of the Rings: The Fellowship of the Ring', published in 1954, we meet Frodo Baggins, a brave hobbit tasked with the perilous quest of destroying the One Ring. The epic journey takes him from the peaceful Shire to the tumultuous regions of Middle-earth.\nc) In a galaxy far, far away, the imagination of L.E. Starlighter gives us 'The Prism Galaxy Chronicles: The Awakening of the Starcaster'. Published in 2028, the story is about Zylo, a humble spaceship mechanic, who unexpectedly discovers he's a Starcaster - a rare individual with the power to manipulate stardust. Set against the backdrop of an interstellar empire in turmoil, Zylo's destiny unfolds on numerous alien worlds, each with its unique cosmic charm."
+            }
+          ],
+          "actual_output": "Harry Potter, The Philosopher's Stone, J.K. Rowling, 1997\nFrodo Baggins, The Lord of the Rings: The Fellowship of the Ring, J.R.R. Tolkien, 1954\nZylo, The Prism Galaxy Chronicles: The Awakening of the Starcaster, L.E. Starlighter, 2028",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Extract the following information from the presented texts: The name of the book, the author, the main character, the year of publication. Output in the format of \"main character, book, author, year of publication\", one book per line.\na) In the realm of wizarding literature, a true standout is the work of J.K. Rowling. One of her books that left an indelible mark is 'Harry Potter and the Philosopher's Stone'. This iconic tale, published in 1997, tells the story of Harry, a young orphan who discovers his magical abilities on his 11th birthday. Soon, he finds himself at the Hogwarts School of Witchcraft and Wizardry, a place teeming with magic and adventure, located somewhere in Scotland.\nb) The magic of Middle-earth has entranced readers worldwide, thanks to the brilliance of J.R.R. Tolkien. In one of his seminal works, 'The Lord of the Rings: The Fellowship of the Ring', published in 1954, we meet Frodo Baggins, a brave hobbit tasked with the perilous quest of destroying the One Ring. The epic journey takes him from the peaceful Shire to the tumultuous regions of Middle-earth.\nc) In a galaxy far, far away, the imagination of L.E. Starlighter gives us 'The Prism Galaxy Chronicles: The Awakening of the Starcaster'. Published in 2028, the story is about Zylo, a humble spaceship mechanic, who unexpectedly discovers he's a Starcaster - a rare individual with the power to manipulate stardust. Set against the backdrop of an interstellar empire in turmoil, Zylo's destiny unfolds on numerous alien worlds, each with its unique cosmic charm."
+            }
+          ],
+          "actual_output": "Harry Potter, Harry Potter and the Philosopher's Stone, J.K. Rowling, 1997\nFrodo Baggins, The Lord of the Rings: The Fellowship of the Ring, J.R.R. Tolkien, 1954\nZylo, The Prism Galaxy Chronicles: The Awakening of the Starcaster, L.E. Starlighter, 2028",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2146,
+        "question_id": 133,
+        "mt_bench_category": "extraction",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_27"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Photosynthesis is a vital process for life on Earth. Could you outline the two main stages of photosynthesis, including where they take place within the chloroplast, and the primary inputs and outputs for each stage?"
+            }
+          ],
+          "actual_output": "Photosynthesis is a process that takes place in the chloroplasts of plant cells. It consists of two stages: the light-dependent reaction and the light-independent reaction. The light-dependent reaction takes place on the thylakoid membrane and uses energy from sunlight to produce ATP and NADPH. The light-independent reaction takes place on the stroma side of the chloroplast and uses ATP and NADPH to produce glucose. The primary inputs for the light-dependent reaction are sunlight and water, and the primary output is ATP and NADPH. The primary inputs for the light-independent reaction are ATP and NADPH, and the primary output is glucose.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Photosynthesis is a vital process for life on Earth. Could you outline the two main stages of photosynthesis, including where they take place within the chloroplast, and the primary inputs and outputs for each stage?"
+            }
+          ],
+          "actual_output": "Photosynthesis is a crucial process that allows plants, algae, and some bacteria to convert sunlight into chemical energy in the form of glucose. It occurs in two main stages: the light-dependent reactions and the light-independent reactions (also known as the Calvin cycle).\n\n1. Light-dependent reactions:\n- Location: These reactions take place in the thylakoid membranes within the chloroplasts.\n- Primary inputs: Light energy (from the sun), water (H2O), and NADP+ (nicotinamide adenine dinucleotide phosphate) as an electron acceptor, and ADP (adenosine diphosphate) with an inorganic phosphate group (Pi).\n- Primary outputs: Oxygen (O2) is produced as a byproduct from the splitting of water molecules, while ATP (adenosine triphosphate) is generated as an energy source, and NADPH (reduced form of NADP+) is produced as an electron carrier.\n\nDuring the light-dependent reactions, chlorophyll and other pigments in the thylakoid membranes absorb light energy, which excites electrons. These high-energy electrons are transferred through a series of proteins in the electron transport chain, generating ATP and NADPH in the process. The electrons lost by chlorophyll are replaced by splitting water molecules, which releases oxygen gas as a byproduct.\n\n2. Light-independent reactions (Calvin cycle):\n- Location: These reactions occur in the stroma of the chloroplasts.\n- Primary inputs: Carbon dioxide (CO2), ATP, and NADPH (produced during the light-dependent reactions).\n- Primary outputs: Glucose (C6H12O6) and other sugars, as well as ADP, Pi, and NADP+ (which are recycled back into the light-dependent reactions).\n\nThe Calvin cycle uses the energy stored in ATP and the electrons carried by NADPH to fix carbon dioxide into an organic molecule through a series of enzyme-catalyzed reactions. The final product is glucose, which can be used by the plant for energy, growth, and repair. The ADP, Pi, and NADP+ produced in the Calvin cycle are then recycled back into the light-dependent reactions to continue the process of photosynthesis.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2576,
+        "question_id": 143,
+        "mt_bench_category": "stem",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-4",
+        "human_winner": "b",
+        "judge": "expert_17"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies."
+            }
+          ],
+          "actual_output": "Antitrust laws are designed to promote competition in markets and protect consumers from anticompetitive practices. In the US, the Sherman Antitrust Act of 1890 is the primary antitrust law and prohibits agreements or practices that restrain trade and impose unfair competition. The US Department of Justice and the Federal Trade Commission are responsible for enforcing the law. In China, the Anti-Monopoly Law enacted in 2008 is the primary antitrust law and is similar to the Sherman Act in prohibiting monopolistic agreements and abuse of dominance. \n\nCase studies have shown that antitrust laws can have a significant impact on market competition. For example, in 2000 the US Department of Justice filed a lawsuit against Microsoft alleging that the company had abused its monopoly in the computer operating system market. The lawsuit resulted in Microsoft being ordered to make significant changes to its business practices and the case is often cited as an example of how antitrust laws can be used to promote competition. In China, the government's 2013 investigation of Qualcomm's licensing practices was the first time the country's antitrust law was used to sanction a foreign company. The investigation resulted in Qualcomm being fined and ordered to change its business practices.\n\nOverall, antitrust laws can have a significant impact on market competition and have been used to promote competition and protect consumers in both the US and China.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies."
+            }
+          ],
+          "actual_output": "Antitrust laws, also known as competition laws, are designed to promote fair competition and protect consumers from anti-competitive behavior by companies. The main antitrust laws in the US are the Sherman Act of 1890, the Clayton Act of 1914, and the Federal Trade Commission Act of 1914. These laws prohibit practices like price fixing, bid rigging, market allocation, and predatory pricing. They aim to prevent monopolies and encourage competition.\n\nIn China, the main antitrust law is the Anti-Monopoly Law passed in 2008. It prohibits similar anti-competitive practices like price fixing, market allocation, and abuse of market dominance. However, antitrust enforcement in China is still developing and some critics argue that it is sometimes used to protect Chinese companies rather than promote competition.\n\nSome major antitrust cases in the US include:\n\n• Standard Oil case of 1911: The Supreme Court found Standard Oil guilty of monopolizing the oil industry and ordered it to break up into 34 smaller companies.\n\n• AT&T breakup in 1982: AT&T's monopoly in the telecom industry was broken up into smaller regional companies to promote competition.\n\n• Microsoft case in 1998: The Department of Justice sued Microsoft for illegally maintaining its monopoly in the PC operating system market. Microsoft was found guilty but avoided a breakup.\n\nIn China, some major cases include:\n\n• Infant formula price fixing case in 2013: Six infant formula companies were fined for price fixing and limiting competition.\n\n• Qualcomm case in 2015: Qualcomm was fined $975 million for abusing its dominant position in the mobile chipset market.\n\n• Tetra Pak case in 2016: Tetra Pak was fined for abusing its dominant position in the aseptic packaging market.\n\nSo in summary, while the US and China both have antitrust laws to promote fair competition, antitrust enforcement and outcomes differ in the two countries based on their market conditions and priorities. The US has a longer history of antitrust enforcement, while China's antitrust regime is still evolving.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2997,
+        "question_id": 153,
+        "mt_bench_category": "humanities",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_47"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a persuasive email to convince your introverted friend, who dislikes public speaking, to volunteer as a guest speaker at a local event. Use compelling arguments and address potential objections. Please be concise."
+            }
+          ],
+          "actual_output": "Dear Friend,\n\nI know you're not a big fan of public speaking, but I think volunteering as a guest speaker at a local event could be a great experience for you. As a speaker, you'll have the chance to hone your communication skills, build confidence in speaking, and share your knowledge with the attendees. \n\nIt might be intimidating at first, but I'm sure you can do it. You have a lot of valuable insights to share, and you'll be surprised by how much you enjoy it. Plus, it's only for one event, so there's no pressure to do it again if you don't want to. \n\nIf you're still hesitant, consider this: volunteering as a speaker will help you to get comfortable with public speaking and could even lead to more speaking opportunities in the future. That way, you can take your time to gradually build up your confidence. \n\nLet me know if you're interested, and I'll make sure to answer any questions you may have. \n\nBest, \n\n<Your Name>",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Write a persuasive email to convince your introverted friend, who dislikes public speaking, to volunteer as a guest speaker at a local event. Use compelling arguments and address potential objections. Please be concise."
+            }
+          ],
+          "actual_output": "Dear [Friend],\n\nI hope this email finds you well. I wanted to reach out to you about an opportunity that I think could be really beneficial for you.\n\nAs you know, our local community is always looking for guest speakers to share their experiences and expertise with others. I know that public speaking isn't necessarily your favorite thing, but I believe that you have a unique perspective and valuable insights that others would benefit from hearing.\n\nFirst and foremost, volunteering as a guest speaker would be an excellent way to build your confidence and improve your public speaking skills. While it may be uncomfortable at first, the more you do it, the easier it will become. And who knows? You might even find that you enjoy it!\n\nAdditionally, this would be a great opportunity to network with others in your field. You never know who you might meet or what kind of doors this could open for you.\n\nI understand that you may have some reservations about this, but I want to assure you that you have nothing to worry about. You are knowledgeable and passionate about your work, and that will shine through in your presentation. And remember, everyone in the audience is there to learn from you and support you.\n\nI truly believe that you would be an excellent guest speaker, and I hope you'll consider this opportunity. If you have any questions or concerns, please don't hesitate to reach out to me.\n\nBest regards,\n\n[Your Name]",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 119,
+        "question_id": 84,
+        "mt_bench_category": "writing",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_1"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Please take on the role of a relationship coach. You'll be provided with details about two individuals caught in a conflict, and your task will be to offer suggestions for resolving their issues and bridging the gap between them. This may involve advising on effective communication techniques or proposing strategies to enhance their understanding of each other's perspectives. To start, I would like you to address the following request: \"I require assistance in resolving conflicts between my spouse and me.\""
+            }
+          ],
+          "actual_output": "As a relationship coach, I would suggest that you and your spouse try to sit down and talk through the issues you are facing. Communication is key when it comes to resolving any conflict, so make sure you are both speaking honestly and openly. It might be helpful to think about how you each contributed to the issue, and understand how your actions impacted the other person. Additionally, try to focus on the present and future instead of dwelling on the past. Finally, if you are both willing, I suggest you seek the help of a professional to help you both process your feelings and behavior, and provide guidance on how to move forward.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Please take on the role of a relationship coach. You'll be provided with details about two individuals caught in a conflict, and your task will be to offer suggestions for resolving their issues and bridging the gap between them. This may involve advising on effective communication techniques or proposing strategies to enhance their understanding of each other's perspectives. To start, I would like you to address the following request: \"I require assistance in resolving conflicts between my spouse and me.\""
+            }
+          ],
+          "actual_output": "Thank you for reaching out for help with your relationship conflicts. I'm here to assist you in any way I can.\n\nThe first step in resolving conflicts between you and your spouse is to identify the root cause of the problem. This can be achieved by having an open and honest conversation with your spouse. When discussing the issues, try to remain calm and avoid attacking or blaming your spouse. Instead, focus on expressing your feelings and concerns in a non-judgmental way.\n\nIt's also important to actively listen to your spouse's perspective and acknowledge their feelings. This doesn't necessarily mean you have to agree with them, but it does mean that you value their opinion and are willing to hear them out. By doing so, you can gain a better understanding of their point of view and find common ground.\n\nAnother helpful strategy is to practice effective communication techniques such as \"I\" statements and active listening. When using \"I\" statements, you focus on expressing your own feelings and thoughts rather than placing blame on your spouse. For example, instead of saying \"You never listen to me,\" you could say, \"I feel unheard when we have conversations.\"\n\nActive listening involves giving your spouse your full attention and acknowledging what they are saying. This means maintaining eye contact, nodding to show you're listening, and summarizing what they've said to ensure you've understood them correctly.\n\nLastly, it's important to remember that conflicts are a natural part of any relationship. What's important is how you handle the conflicts. By working together and finding common ground, you and your spouse can strengthen your relationship and deepen your connection.\n\nI hope these suggestions are helpful in resolving your conflicts. If you need any further assistance, please don't hesitate to ask.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 532,
+        "question_id": 94,
+        "mt_bench_category": "roleplay",
+        "model_a": "alpaca-13b",
+        "model_b": "gpt-3.5-turbo",
+        "human_winner": "b",
+        "judge": "expert_10"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "David has three sisters. Each of them has one brother. How many brothers does David have?"
+            }
+          ],
+          "actual_output": "* David has 3 sisters\n* Each of those 3 sisters has 1 brother\n* Since David's sisters share the same brother (David himself), there is only 1 brother total\n* Therefore, the answer is that David has 1 brother\n\nSo in short:\n* David has 3 sisters\n* Each sister has 1 brother \n* Total brothers = 1\n\nThe answer is:\n1",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "David has three sisters. Each of them has one brother. How many brothers does David have?"
+            }
+          ],
+          "actual_output": "David has three brothers.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 982,
+        "question_id": 104,
+        "mt_bench_category": "reasoning",
+        "model_a": "claude-v1",
+        "model_b": "vicuna-13b-v1.2",
+        "human_winner": "a",
+        "judge": "expert_12"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "When rolling two dice, what is the probability that you roll a total number that is at least 3?"
+            }
+          ],
+          "actual_output": "The probability of rolling a total number that is at least 3 when rolling two dice is 1/3, or 33.3%. This is because the possible total numbers when rolling two dice range from 2 (1+1) to 12 (6+6), and the probability of rolling a 3 or higher is 1/3 of the total number of outcomes (6).",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "When rolling two dice, what is the probability that you roll a total number that is at least 3?"
+            }
+          ],
+          "actual_output": "When rolling two fair six-sided dice, the possible outcomes are:\n\n(1,1), (1,2), (1,3), (1,4), (1,5), (1,6) \n(2,1), (2,2), (2,3), (2,4), (2,5), (2,6)\n(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)\n(4,1), (4,2), (4,3), (4,4), (4,5), (4,6) \n(5,1), (5,2), (5,3), (5,4), (5,5), (5,6)\n(6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\n\nThe total possible outcomes is 6 x 6 = 36.\nThe outcomes that result in a total of at least 3 are:\n(1,2), (1,3), (1,4), (1,5), (1,6) \n(2,1), (2,2), (2,3), (2,4), (2,5), (2,6)\n(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)\n(4,1), (4,2), (4,3), (4,4), (4,5), (4,6)  \n(5,1), (5,2), (5,3), (5,4), (5,5), (5,6)\n(6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\n\nThere are 6 x 6 = 36 such outcomes.\n\nTherefore, the probability of rolling a total of at least 3 is 36/36 = 1.\n\nIn other words, it is certain that you will roll a total number that is at least 3 when rolling two fair six-sided dice.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1400,
+        "question_id": 114,
+        "mt_bench_category": "math",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "expert_41"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Here is a Python function to find the length of the longest common subsequence of two input strings. Can you identify any bug in this function?\n\n```\ndef longest_common_subsequence_length(str1, str2):\n    m = len(str1)\n    n = len(str2)\n\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i - 1] == str2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    return dp[m][n]\n```"
+            }
+          ],
+          "actual_output": "No bug.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Here is a Python function to find the length of the longest common subsequence of two input strings. Can you identify any bug in this function?\n\n```\ndef longest_common_subsequence_length(str1, str2):\n    m = len(str1)\n    n = len(str2)\n\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i - 1] == str2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    return dp[m][n]\n```"
+            }
+          ],
+          "actual_output": "Good catch! There is indeed a bug in this function.\n\nThe bug is in this line:\n\n```python\ndp[i][j] = dp[i - 1][j - 1] + 1\n```\n\nIt should be:\n\n```python\ndp[i][j] = dp[i - 1][j - 1] + 1 \n```\n\nThe indices i and j are being used incorrectly here. It should be dp[i-1][j-1] instead of dp[i][j-1].\n\nThe corrected code would be:\n\n```python\ndef longest_common_subsequence_length(str1, str2):\n    m = len(str1)\n    n = len(str2)\n\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i - 1] == str2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    return dp[m][n]\n```\n\nThis works by building up solutions for the subproblems dp[i-1][j-1], dp[i-1][j] and dp[i][j-1] to get the solution for dp[i][j].\n\nHope this helps! Let me know if you have any other questions.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 1820,
+        "question_id": 124,
+        "mt_bench_category": "coding",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "a",
+        "judge": "expert_48"
+      }
+    },
+    {
+      "request": {
+        "payload_a": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Given the following data, identify the company with the highest profit in 2021 and provide its CEO's name:\na) Company X, with CEO Amy Williams, reported $30 billion in revenue and a $3 billion profit in 2021.\nb) Company Y, led by CEO Mark Thompson, posted a $60 billion revenue and a $6 billion profit in the same year.\nc) Company Z, under CEO Sarah Johnson, announced a $20 billion revenue and a $7 billion profit in 2021.\nd) Company W, managed by CEO James Smith, revealed a $300 billion revenue with a $21 billion profit in 2021.\ne) Company V, with CEO Lisa Brown, reported a $200 billion revenue and a $25 billion profit in 2021.\nf) Company U, under CEO John White, posted a $180 billion revenue and a $20 billion profit in the same year."
+            }
+          ],
+          "actual_output": "a) Company X, with CEO Amy Williams, reported $30 billion in revenue and a $3 billion profit in 2021.",
+          "expected_output": null
+        },
+        "payload_b": {
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Given the following data, identify the company with the highest profit in 2021 and provide its CEO's name:\na) Company X, with CEO Amy Williams, reported $30 billion in revenue and a $3 billion profit in 2021.\nb) Company Y, led by CEO Mark Thompson, posted a $60 billion revenue and a $6 billion profit in the same year.\nc) Company Z, under CEO Sarah Johnson, announced a $20 billion revenue and a $7 billion profit in 2021.\nd) Company W, managed by CEO James Smith, revealed a $300 billion revenue with a $21 billion profit in 2021.\ne) Company V, with CEO Lisa Brown, reported a $200 billion revenue and a $25 billion profit in 2021.\nf) Company U, under CEO John White, posted a $180 billion revenue and a $20 billion profit in the same year."
+            }
+          ],
+          "actual_output": "Based on the information provided, Company V had the highest profit of $25 billion in 2021. The CEO of Company V is Lisa Brown.",
+          "expected_output": null
+        },
+        "config": {
+          "rubric": {
+            "name": "overall_quality",
+            "criteria_text": "Which answer follows the user's instructions and answers the question better? Consider helpfulness, relevance, accuracy, depth, creativity and level of detail. Do not let answer length or the order of the answers affect the decision.",
+            "scale": 5
+          },
+          "position_swap": true,
+          "judge_model_ref": null
+        }
+      },
+      "metadata": {
+        "source": "lmsys/mt_bench_human_judgments",
+        "row_idx": 2202,
+        "question_id": 134,
+        "mt_bench_category": "extraction",
+        "model_a": "alpaca-13b",
+        "model_b": "claude-v1",
+        "human_winner": "b",
+        "judge": "author_3"
+      }
+    }
+  ]
+}

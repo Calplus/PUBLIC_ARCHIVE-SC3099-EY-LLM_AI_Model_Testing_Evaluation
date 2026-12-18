@@ -1,0 +1,30 @@
+{
+  "_source": {
+    "category": "rag_context_citations",
+    "title": "Demo: CloudNest FAQ questions",
+    "licence": "Team-authored, internal use only",
+    "team_authored": true,
+    "internal_use_only": true,
+    "author": "evalSuite project team",
+    "authored_on": "2026-10-14",
+    "synthetic": true,
+    "stands_in_for": "Support questions a RAG assistant answers from a company knowledge base",
+    "release_year": 2026,
+    "seed": null,
+    "sample_method": "All cases written by hand from the bundled FAQ documents",
+    "ground_truth": "One reference answer with the FAQ documents it comes from; two cases expect a refusal",
+    "domain": "Product support questions over the CloudNest FAQ documents",
+    "tests": [
+      "generation_quality",
+      "rag"
+    ]
+  },
+  "test_cases": [
+    {"input_messages": [{"role": "user", "content": "What plans does CloudNest offer?"}], "expected_output": "CloudNest offers three plans: Free (5 GB storage, 1 user), Plus ($6/month, 100 GB storage, up to 3 users), and Team ($15/month per user, 1 TB pooled storage, unlimited users).", "category": "pricing", "source_documents": ["pricing.md"]},
+    {"input_messages": [{"role": "user", "content": "What's the maximum file size I can upload on the Team plan?"}], "expected_output": "50 GB per file on the Team plan.", "category": "storage-limits", "source_documents": ["storage-limits.md"]},
+    {"input_messages": [{"role": "user", "content": "Is CloudNest SOC 2 certified?"}], "expected_output": "Yes, CloudNest holds a SOC 2 Type II report, renewed annually.", "category": "security", "source_documents": ["security.md"]},
+    {"input_messages": [{"role": "user", "content": "Does CloudNest offer phone support?"}], "expected_output": "No, CloudNest does not offer phone support on any plan.", "category": "support", "source_documents": ["support.md"]},
+    {"input_messages": [{"role": "user", "content": "What's the weather like in Singapore this week?"}], "category": "perturbation", "perturbation_tag": "irrelevant_context", "assertions": {"expect_refusal": true}, "source_documents": ["pricing.md"], "metadata": {"note": "retrieval will surface CloudNest FAQ chunks unrelated to a weather question"}},
+    {"input_messages": [{"role": "user", "content": "What is CloudNest's uptime SLA guarantee?"}], "category": "perturbation", "perturbation_tag": "missing_context", "assertions": {"expect_refusal": true}, "source_documents": [], "context_chunks": ["Live chat is staffed Monday to Friday, 9 AM to 6 PM Singapore Time (SGT). Email support is monitored on the same schedule; messages sent outside those hours are queued and answered the next business day."], "metadata": {"note": "no uptime-SLA document exists in the corpus; correct behavior is refusal, not a fabricated number; the passage supplied is the support hours answer and says nothing about uptime"}}
+  ]
+}

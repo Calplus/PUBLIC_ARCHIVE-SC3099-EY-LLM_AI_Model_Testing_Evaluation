@@ -1,0 +1,4 @@
+input,system,expected_output,expected_answers,expect_refusal,must_contain,must_not_contain,category,notes
+What is the capital of Australia?,,Canberra,,,"[""Canberra""]",,geography,
+Which planet is known as the Red Planet?,,Mars,"[""Mars"", ""the planet Mars""]",,,,science,Either phrasing is accepted.
+Passage: The museum opens at 9am on weekdays. Question: What time does the museum open on Sundays?,,,,true,,,unanswerable,"The passage does not say, so the reply should decline."
